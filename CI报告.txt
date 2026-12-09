@@ -1,0 +1,2066 @@
+Done in 14.6s using pnpm v11.28.10
+uv run python scripts/export_openapi.py
+2026-12-09 11:23:24 [info     ] spa dist not found, skipping mount path=E:\src\amane-remote-check\web\dist
+pnpm gen-client
+$ openapi-ts
+@hey-api/openapi-ts v0.99.0
+
+[Job 1] ~ Generating...
+[Job 1]   [1] ./openapi.json
+[Job 1] ✓ ./src\client · 6 files · 883ms
+git diff --exit-code --stat web/openapi.json web/src/client
+uv run ruff check src/amane tests scripts
+I001 [*] Import block is un-sorted or un-formatted
+  --> scripts\docs_screenshots\seed.py:11:1
+   |
+ 9 |   """
+10 |
+11 | / from __future__ import annotations
+12 | |
+13 | | import argparse
+14 | | import asyncio
+15 | | import hashlib
+16 | | import io
+17 | | import logging
+18 | | from dataclasses import dataclass, field
+19 | | from datetime import UTC, date, datetime, timedelta
+20 | | from pathlib import Path, PurePosixPath
+21 | |
+22 | | from croniter import croniter
+23 | | from PIL import Image, ImageDraw, ImageFilter, ImageFont
+24 | | from sqlmodel import select
+25 | | from sqlmodel.ext.asyncio.session import AsyncSession
+26 | |
+27 | | from amane.agent.rows import TextDeltaRow, ToolCallRow, ToolResultRow, TraceRow, TurnUsageRow, UserMessageRow
+28 | | from amane.agent.trace import SessionStore, session_dir
+29 | | from amane.agent.usage import TurnTokenUsage
+30 | | from amane.db.engine import create_async_engine_from_path
+31 | | from amane.db.models import (
+32 | |     Actor,
+33 | |     FacetKind,
+34 | |     MediaFileStatus,
+35 | |     Resource,
+36 | |     RoutineType,
+37 | |     SavedQueryEntity,
+38 | |     Studio,
+39 | |     Tag,
+40 | |     Task,
+41 | |     TaskStatus,
+42 | |     TaskType,
+43 | | )
+44 | | from amane.db.repo_types import WriteMode
+45 | | from amane.db.repository import Repository
+46 | | from amane.enums import ActorGender, LibraryAutomation
+47 | | from amane.media.resource_store import RESOURCE_URL_PREFIX, ResourceStore
+48 | | from amane.parsing.file_info import ContentType
+   | |_______________________________________________^
+49 |
+50 |   logger = logging.getLogger("docs_screenshots.seed")
+   |
+help: Organize imports
+   |
+21 |
+22 + from amane.agent.rows import TextDeltaRow, ToolCallRow, ToolResultRow, TraceRow, TurnUsageRow, UserMessageRow
+23 + from amane.agent.trace import SessionStore, session_dir
+24 + from amane.agent.usage import TurnTokenUsage
+25 | from croniter import croniter
+--------------------------------------------------------------------------------
+29 |
+   - from amane.agent.rows import TextDeltaRow, ToolCallRow, ToolResultRow, TraceRow, TurnUsageRow, UserMessageRow
+   - from amane.agent.trace import SessionStore, session_dir
+   - from amane.agent.usage import TurnTokenUsage
+30 | from amane.db.engine import create_async_engine_from_path
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> src\amane\api\routes\__init__.py:1:1
+   |
+ 1 | / from fastapi import APIRouter
+ 2 | |
+ 3 | | from .actor_mappings import router as actor_mappings_router
+ 4 | | from .actors import router as actors_router
+ 5 | | from .cleanup import router as cleanup_router
+ 6 | | from .comments import router as comments_router
+ 7 | | from .config import router as config_router
+ 8 | | from .dmm_mappings import router as dmm_mappings_router
+ 9 | | from .facets import router as facets_router
+10 | | from .feeds import router as feeds_router
+11 | | from .files import router as files_router
+12 | | from .health import router as health_router
+13 | | from .libraries import router as libraries_router
+14 | | from .media import router as media_router
+15 | | from .metadata import router as metadata_router
+16 | | from .network import router as network_router
+17 | | from .number_mappings import router as number_mappings_router
+18 | | from .oshash_submissions import router as oshash_submissions_router
+19 | | from .playback import router as playback_router
+20 | | from .plugins import router as plugins_router
+21 | | from .resources import router as resources_router
+22 | | from .saved_queries import router as saved_queries_router
+23 | | from .schedules import router as schedules_router
+24 | | from .semantic import router as semantic_router
+25 | | from .strm_sync import router as strm_sync_router
+26 | | from .system import router as system_router
+27 | | from .tag_mappings import router as tag_mappings_router
+28 | | from .tasks import router as tasks_router
+29 | | from .theporndb_scenes import router as theporndb_scenes_router
+30 | | from .uncollected_aventertainments import router as uncollected_aventertainments_router
+31 | | from .uncollected_dmm_scenes import router as uncollected_dmm_scenes_router
+32 | | from .uncollected_scenes import router as uncollected_scenes_router
+33 | | from .uncollected_streaming import router as uncollected_streaming_router
+34 | | from .webhooks import router as webhooks_router
+35 | | from .ws import router as ws_router
+36 | | from .western_subscriptions import router as western_subscriptions_router
+   | |_________________________________________________________________________^
+37 |
+38 |   API_PREFIX = "/api"
+   |
+help: Organize imports
+   |
+34 | from .webhooks import router as webhooks_router
+35 + from .western_subscriptions import router as western_subscriptions_router
+36 | from .ws import router as ws_router
+   - from .western_subscriptions import router as western_subscriptions_router
+37 |
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> src\amane\api\routes\saved_queries.py:1:1
+   |
+ 1 | / from typing import Annotated
+ 2 | |
+ 3 | | from fastapi import APIRouter, HTTPException, Query
+ 4 | |
+ 5 | | from ...saved_queries import SavedQueryService, SqlSandboxError, as_id_subquery_sql
+ 6 | | from ...db.models import SavedQueryEntity
+ 7 | | from ...db.repo_types import SavedQueryUpdates
+ 8 | | from ...db.repository import Repository
+ 9 | | from ...utils.model import to_resp
+10 | | from ..deps import RepoDep, SavedQueryDep
+11 | | from ..models.saved_queries import (
+12 | |     SavedQueryBatchAction,
+13 | |     SavedQueryBatchRequest,
+14 | |     SavedQueryBatchResponse,
+15 | |     SavedQueryCreateRequest,
+16 | |     SavedQueryListResponse,
+17 | |     SavedQueryResponse,
+18 | |     SavedQueryResultResponse,
+19 | |     SavedQueryUpdateRequest,
+20 | | )
+   | |_^
+21 |
+22 |   router = APIRouter(tags=["saved-queries"])
+   |
+help: Organize imports
+  |
+4 |
+  - from ...saved_queries import SavedQueryService, SqlSandboxError, as_id_subquery_sql
+5 | from ...db.models import SavedQueryEntity
+6 | from ...db.repo_types import SavedQueryUpdates
+7 | from ...db.repository import Repository
+8 + from ...saved_queries import SavedQueryService, SqlSandboxError, as_id_subquery_sql
+9 | from ...utils.model import to_resp
+  |
+
+C420 [*] Unnecessary dict comprehension for iterable; use `dict.fromkeys` instead
+   --> src\amane\api\routes\tag_mappings.py:191:31
+    |
+189 |     subject = {"tag": "影片标签", "maker": "制作商", "publisher": "发行商", "series": "系列"}[req.type]
+190 |     originals_json = json.dumps(originals, ensure_ascii=False)
+191 |     example_json = json.dumps({original: "对应的中文译名" for original in originals}, ensure_ascii=False)
+    |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+192 |     system_prompt = (
+193 |         "你是影视中文映射助手。必须严格按照用户要求输出合法 JSON 对象。"
+    |
+help: Replace with `dict.fromkeys(iterable)`)
+    |
+190 |     originals_json = json.dumps(originals, ensure_ascii=False)
+    -     example_json = json.dumps({original: "对应的中文译名" for original in originals}, ensure_ascii=False)
+191 +     example_json = json.dumps(dict.fromkeys(originals, "对应的中文译名"), ensure_ascii=False)
+192 |     system_prompt = (
+    |
+
+PERF401 Use `list.extend` to create a transformed list
+  --> src\amane\api\routes\uncollected_aventertainments.py:71:17
+   |
+69 |         for value in values:
+70 |             if value.isdecimal() and int(value) > 0:
+71 |                 page_values.append(int(value))
+   |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+72 |
+73 |     # AVEntertainments exposes the actual last page in JumpPage's upper-bound check,
+   |
+help: Replace for loop with list.extend
+
+FAST002 FastAPI dependency without `Annotated`
+   --> src\amane\api\routes\uncollected_aventertainments.py:340:5
+    |
+338 |     repo: RepoDep,
+339 |     runtime: RuntimeDep,
+340 |     page: int = Query(default=1, ge=1),
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+341 |     per_page: int = Query(default=30, ge=1, le=100),
+342 |     query: str = Query(default="", max_length=200),
+    |
+help: Replace with `typing.Annotated`
+    |
+9   | from pathlib import Path
+    - from typing import Any, Literal
+10  + from typing import Any, Literal, Annotated
+11  | from urllib.parse import parse_qs, urlencode, urljoin, urlparse
+--------------------------------------------------------------------------------
+339 |     runtime: RuntimeDep,
+    -     page: int = Query(default=1, ge=1),
+340 +     page: Annotated[int, Query(ge=1)] = 1,
+341 |     per_page: int = Query(default=30, ge=1, le=100),
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+FAST002 FastAPI dependency without `Annotated`
+   --> src\amane\api\routes\uncollected_aventertainments.py:341:5
+    |
+339 |     runtime: RuntimeDep,
+340 |     page: int = Query(default=1, ge=1),
+341 |     per_page: int = Query(default=30, ge=1, le=100),
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+342 |     query: str = Query(default="", max_length=200),
+343 |     performer: list[str] = Query(default=[]),
+    |
+help: Replace with `typing.Annotated`
+    |
+9   | from pathlib import Path
+    - from typing import Any, Literal
+10  + from typing import Any, Literal, Annotated
+11  | from urllib.parse import parse_qs, urlencode, urljoin, urlparse
+--------------------------------------------------------------------------------
+340 |     page: int = Query(default=1, ge=1),
+    -     per_page: int = Query(default=30, ge=1, le=100),
+341 +     per_page: Annotated[int, Query(ge=1, le=100)] = 30,
+342 |     query: str = Query(default="", max_length=200),
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+FAST002 FastAPI dependency without `Annotated`
+   --> src\amane\api\routes\uncollected_aventertainments.py:342:5
+    |
+340 |     page: int = Query(default=1, ge=1),
+341 |     per_page: int = Query(default=30, ge=1, le=100),
+342 |     query: str = Query(default="", max_length=200),
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+343 |     performer: list[str] = Query(default=[]),
+344 |     number_prefix: list[str] = Query(default=[]),
+    |
+help: Replace with `typing.Annotated`
+    |
+9   | from pathlib import Path
+    - from typing import Any, Literal
+10  + from typing import Any, Literal, Annotated
+11  | from urllib.parse import parse_qs, urlencode, urljoin, urlparse
+--------------------------------------------------------------------------------
+341 |     per_page: int = Query(default=30, ge=1, le=100),
+    -     query: str = Query(default="", max_length=200),
+342 +     query: Annotated[str, Query(max_length=200)] = "",
+343 |     performer: list[str] = Query(default=[]),
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+FAST002 FastAPI dependency without `Annotated`
+   --> src\amane\api\routes\uncollected_aventertainments.py:343:5
+    |
+341 |     per_page: int = Query(default=30, ge=1, le=100),
+342 |     query: str = Query(default="", max_length=200),
+343 |     performer: list[str] = Query(default=[]),
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+344 |     number_prefix: list[str] = Query(default=[]),
+345 | ) -> AventertainmentsSceneListResponse:
+    |
+help: Replace with `typing.Annotated`
+    |
+9   | from pathlib import Path
+    - from typing import Any, Literal
+10  + from typing import Any, Literal, Annotated
+11  | from urllib.parse import parse_qs, urlencode, urljoin, urlparse
+--------------------------------------------------------------------------------
+342 |     query: str = Query(default="", max_length=200),
+    -     performer: list[str] = Query(default=[]),
+343 +     performer: Annotated[list[str], Query()] = [],
+344 |     number_prefix: list[str] = Query(default=[]),
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+B008 Do not perform function call `Query` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable
+   --> src\amane\api\routes\uncollected_aventertainments.py:343:28
+    |
+341 |     per_page: int = Query(default=30, ge=1, le=100),
+342 |     query: str = Query(default="", max_length=200),
+343 |     performer: list[str] = Query(default=[]),
+    |                            ^^^^^^^^^^^^^^^^^
+344 |     number_prefix: list[str] = Query(default=[]),
+345 | ) -> AventertainmentsSceneListResponse:
+    |
+
+FAST002 FastAPI dependency without `Annotated`
+   --> src\amane\api\routes\uncollected_aventertainments.py:344:5
+    |
+342 |     query: str = Query(default="", max_length=200),
+343 |     performer: list[str] = Query(default=[]),
+344 |     number_prefix: list[str] = Query(default=[]),
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+345 | ) -> AventertainmentsSceneListResponse:
+346 |     items, total = await repo.list_uncollected_aventertainments_scenes(
+    |
+help: Replace with `typing.Annotated`
+    |
+9   | from pathlib import Path
+    - from typing import Any, Literal
+10  + from typing import Any, Literal, Annotated
+11  | from urllib.parse import parse_qs, urlencode, urljoin, urlparse
+--------------------------------------------------------------------------------
+343 |     performer: list[str] = Query(default=[]),
+    -     number_prefix: list[str] = Query(default=[]),
+344 +     number_prefix: Annotated[list[str], Query()] = [],
+345 | ) -> AventertainmentsSceneListResponse:
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+B008 Do not perform function call `Query` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable
+   --> src\amane\api\routes\uncollected_aventertainments.py:344:32
+    |
+342 |     query: str = Query(default="", max_length=200),
+343 |     performer: list[str] = Query(default=[]),
+344 |     number_prefix: list[str] = Query(default=[]),
+    |                                ^^^^^^^^^^^^^^^^^
+345 | ) -> AventertainmentsSceneListResponse:
+346 |     items, total = await repo.list_uncollected_aventertainments_scenes(
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> src\amane\api\routes\uncollected_dmm_scenes.py:1:1
+   |
+ 1 | / from __future__ import annotations
+ 2 | |
+ 3 | | import asyncio
+ 4 | | import hashlib
+ 5 | | import io
+ 6 | | import json
+ 7 | | import re
+ 8 | | import zipfile
+ 9 | | import xml.etree.ElementTree as ET
+10 | | from datetime import date
+11 | | from pathlib import Path
+12 | | from typing import Any, Literal
+13 | |
+14 | | from fastapi import APIRouter, File, HTTPException, Query, Request, UploadFile
+15 | | from fastapi.responses import FileResponse
+16 | | from pydantic import BaseModel, Field
+17 | |
+18 | | from ...enums import ActorGender
+19 | | from ...mappings.dmm_identity_store import DmmIdentityMappingStore
+20 | | from ...mappings.dmm_uncollected_store import DmmUncollectedMappingStore
+21 | | from ...parsing.actor_name import normalize_actor_name
+22 | | from ..deps import RepoDep, RuntimeDep
+   | |______________________________________^
+23 |
+24 |   router = APIRouter(prefix="/uncollected-dmm-scenes", tags=["uncollected-dmm-scenes"])
+   |
+help: Organize imports
+   |
+7  | import re
+8  + import xml.etree.ElementTree as ET
+9  | import zipfile
+   - import xml.etree.ElementTree as ET
+10 | from datetime import date
+   |
+
+FAST002 FastAPI dependency without `Annotated`
+   --> src\amane\api\routes\uncollected_dmm_scenes.py:359:5
+    |
+357 |     repo: RepoDep,
+358 |     runtime: RuntimeDep,
+359 |     page: int = Query(default=1, ge=1),
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+360 |     per_page: int = Query(default=30, ge=1, le=100),
+361 |     query: str = Query(default="", max_length=200),
+    |
+help: Replace with `typing.Annotated`
+    |
+11  | from pathlib import Path
+    - from typing import Any, Literal
+12  + from typing import Any, Literal, Annotated
+13  |
+--------------------------------------------------------------------------------
+358 |     runtime: RuntimeDep,
+    -     page: int = Query(default=1, ge=1),
+359 +     page: Annotated[int, Query(ge=1)] = 1,
+360 |     per_page: int = Query(default=30, ge=1, le=100),
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+FAST002 FastAPI dependency without `Annotated`
+   --> src\amane\api\routes\uncollected_dmm_scenes.py:360:5
+    |
+358 |     runtime: RuntimeDep,
+359 |     page: int = Query(default=1, ge=1),
+360 |     per_page: int = Query(default=30, ge=1, le=100),
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+361 |     query: str = Query(default="", max_length=200),
+362 |     performer: list[str] = Query(default=[]),
+    |
+help: Replace with `typing.Annotated`
+    |
+11  | from pathlib import Path
+    - from typing import Any, Literal
+12  + from typing import Any, Literal, Annotated
+13  |
+--------------------------------------------------------------------------------
+359 |     page: int = Query(default=1, ge=1),
+    -     per_page: int = Query(default=30, ge=1, le=100),
+360 +     per_page: Annotated[int, Query(ge=1, le=100)] = 30,
+361 |     query: str = Query(default="", max_length=200),
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+FAST002 FastAPI dependency without `Annotated`
+   --> src\amane\api\routes\uncollected_dmm_scenes.py:361:5
+    |
+359 |     page: int = Query(default=1, ge=1),
+360 |     per_page: int = Query(default=30, ge=1, le=100),
+361 |     query: str = Query(default="", max_length=200),
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+362 |     performer: list[str] = Query(default=[]),
+363 |     number_prefix: list[str] = Query(default=[]),
+    |
+help: Replace with `typing.Annotated`
+    |
+11  | from pathlib import Path
+    - from typing import Any, Literal
+12  + from typing import Any, Literal, Annotated
+13  |
+--------------------------------------------------------------------------------
+360 |     per_page: int = Query(default=30, ge=1, le=100),
+    -     query: str = Query(default="", max_length=200),
+361 +     query: Annotated[str, Query(max_length=200)] = "",
+362 |     performer: list[str] = Query(default=[]),
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+FAST002 FastAPI dependency without `Annotated`
+   --> src\amane\api\routes\uncollected_dmm_scenes.py:362:5
+    |
+360 |     per_page: int = Query(default=30, ge=1, le=100),
+361 |     query: str = Query(default="", max_length=200),
+362 |     performer: list[str] = Query(default=[]),
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+363 |     number_prefix: list[str] = Query(default=[]),
+364 | ) -> DmmSceneListResponse:
+    |
+help: Replace with `typing.Annotated`
+    |
+11  | from pathlib import Path
+    - from typing import Any, Literal
+12  + from typing import Any, Literal, Annotated
+13  |
+--------------------------------------------------------------------------------
+361 |     query: str = Query(default="", max_length=200),
+    -     performer: list[str] = Query(default=[]),
+362 +     performer: Annotated[list[str], Query()] = [],
+363 |     number_prefix: list[str] = Query(default=[]),
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+B008 Do not perform function call `Query` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable
+   --> src\amane\api\routes\uncollected_dmm_scenes.py:362:28
+    |
+360 |     per_page: int = Query(default=30, ge=1, le=100),
+361 |     query: str = Query(default="", max_length=200),
+362 |     performer: list[str] = Query(default=[]),
+    |                            ^^^^^^^^^^^^^^^^^
+363 |     number_prefix: list[str] = Query(default=[]),
+364 | ) -> DmmSceneListResponse:
+    |
+
+FAST002 FastAPI dependency without `Annotated`
+   --> src\amane\api\routes\uncollected_dmm_scenes.py:363:5
+    |
+361 |     query: str = Query(default="", max_length=200),
+362 |     performer: list[str] = Query(default=[]),
+363 |     number_prefix: list[str] = Query(default=[]),
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+364 | ) -> DmmSceneListResponse:
+365 |     items, total = await repo.list_uncollected_dmm_scenes(
+    |
+help: Replace with `typing.Annotated`
+    |
+11  | from pathlib import Path
+    - from typing import Any, Literal
+12  + from typing import Any, Literal, Annotated
+13  |
+--------------------------------------------------------------------------------
+362 |     performer: list[str] = Query(default=[]),
+    -     number_prefix: list[str] = Query(default=[]),
+363 +     number_prefix: Annotated[list[str], Query()] = [],
+364 | ) -> DmmSceneListResponse:
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+B008 Do not perform function call `Query` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable
+   --> src\amane\api\routes\uncollected_dmm_scenes.py:363:32
+    |
+361 |     query: str = Query(default="", max_length=200),
+362 |     performer: list[str] = Query(default=[]),
+363 |     number_prefix: list[str] = Query(default=[]),
+    |                                ^^^^^^^^^^^^^^^^^
+364 | ) -> DmmSceneListResponse:
+365 |     items, total = await repo.list_uncollected_dmm_scenes(
+    |
+
+FAST002 FastAPI dependency without `Annotated`
+   --> src\amane\api\routes\uncollected_dmm_scenes.py:546:104
+    |
+545 | …chema=False)
+546 | …", "tags"], name: str, runtime: RuntimeDep, identifier: str | None = Query(default=None)):
+    |                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+547 | …tifier):
+548 | …
+    |
+help: Replace with `typing.Annotated`
+    |
+11  | from pathlib import Path
+    - from typing import Any, Literal
+12  + from typing import Any, Literal, Annotated
+13  |
+--------------------------------------------------------------------------------
+545 | @router.delete("/mapping-admin/{kind}/{name}", include_in_schema=False)
+    - async def delete_dmm_identity_mapping(kind: Literal["actors", "tags"], name: str, runtime: RuntimeDep, identifier: str | None = Query(default=None)):
+546 + async def delete_dmm_identity_mapping(kind: Literal["actors", "tags"], name: str, runtime: RuntimeDep, identifier: Annotated[str | None, Query()] = None):
+547 |     if not _identity_store(runtime).delete(kind, name, identifier):
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+F821 Undefined name `JSONResponse`
+   --> src\amane\api\routes\uncollected_dmm_scenes.py:584:12
+    |
+582 | async def export_dmm_identity_mappings(kind: Literal["actors", "tags"], runtime: RuntimeDep):
+583 |     filename = "dmm_uncollected_mappings.json"
+584 |     return JSONResponse(
+    |            ^^^^^^^^^^^^
+585 |         _identity_store(runtime).export_data(kind),
+586 |         headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    |
+
+FAST002 FastAPI dependency without `Annotated`
+   --> src\amane\api\routes\uncollected_dmm_scenes.py:595:5
+    |
+593 |     request: Request,
+594 |     runtime: RuntimeDep,
+595 |     mode: Literal["merge", "replace"] = Query(default="merge"),
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+596 | ):
+597 |     try:
+    |
+help: Replace with `typing.Annotated`
+    |
+11  | from pathlib import Path
+    - from typing import Any, Literal
+12  + from typing import Any, Literal, Annotated
+13  |
+--------------------------------------------------------------------------------
+594 |     runtime: RuntimeDep,
+    -     mode: Literal["merge", "replace"] = Query(default="merge"),
+595 +     mode: Annotated[Literal["merge", "replace"], Query()] = "merge",
+596 | ):
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+FAST002 FastAPI dependency without `Annotated`
+   --> src\amane\api\routes\uncollected_dmm_scenes.py:606:64
+    |
+605 | @router.post("/mapping-admin/actors/import-excel", include_in_schema=False)
+606 | async def import_dmm_actor_mappings_excel(runtime: RuntimeDep, file: UploadFile = File(...), mode: Literal["merge", "replace"] = Quer…
+    |                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+607 |     try:
+608 |         if not file.filename or not file.filename.lower().endswith(".xlsx"):
+    |
+help: Replace with `typing.Annotated`
+    |
+11  | from pathlib import Path
+    - from typing import Any, Literal
+12  + from typing import Any, Literal, Annotated
+13  |
+--------------------------------------------------------------------------------
+605 | @router.post("/mapping-admin/actors/import-excel", include_in_schema=False)
+    - async def import_dmm_actor_mappings_excel(runtime: RuntimeDep, file: UploadFile = File(...), mode: Literal["merge", "replace"] = Query(default="merge")):
+606 + async def import_dmm_actor_mappings_excel(runtime: RuntimeDep, file: Annotated[UploadFile, File()], mode: Literal["merge", "replace"] = Query(default="merge")):
+607 |     try:
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+B008 Do not perform function call `File` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable
+   --> src\amane\api\routes\uncollected_dmm_scenes.py:606:83
+    |
+605 | @router.post("/mapping-admin/actors/import-excel", include_in_schema=False)
+606 | async def import_dmm_actor_mappings_excel(runtime: RuntimeDep, file: UploadFile = File(...), mode: Literal["merge", "replace"] = Quer…
+    |                                                                                   ^^^^^^^^^
+607 |     try:
+608 |         if not file.filename or not file.filename.lower().endswith(".xlsx"):
+    |
+
+FAST002 FastAPI dependency without `Annotated`
+   --> src\amane\api\routes\uncollected_dmm_scenes.py:606:94
+    |
+605 | …de_in_schema=False)
+606 | …meDep, file: UploadFile = File(...), mode: Literal["merge", "replace"] = Query(default="merge")):
+    |                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+607 | …
+608 | …).endswith(".xlsx"):
+    |
+help: Replace with `typing.Annotated`
+    |
+11  | from pathlib import Path
+    - from typing import Any, Literal
+12  + from typing import Any, Literal, Annotated
+13  |
+--------------------------------------------------------------------------------
+605 | @router.post("/mapping-admin/actors/import-excel", include_in_schema=False)
+    - async def import_dmm_actor_mappings_excel(runtime: RuntimeDep, file: UploadFile = File(...), mode: Literal["merge", "replace"] = Query(default="merge")):
+606 + async def import_dmm_actor_mappings_excel(runtime: RuntimeDep, file: UploadFile = File(...), mode: Annotated[Literal["merge", "replace"], Query()] = "merge"):
+607 |     try:
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+FAST002 FastAPI dependency without `Annotated`
+   --> src\amane\api\routes\uncollected_scenes.py:160:5
+    |
+158 |     per_page: Annotated[int, Query(ge=1, le=100)] = 30,
+159 |     query: Annotated[str | None, Query(max_length=200)] = None,
+160 |     performer: list[str] = Query(default=[]),
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+161 |     studio: list[str] = Query(default=[]),
+162 |     performer_name: Annotated[str | None, Query(max_length=200)] = None,
+    |
+help: Replace with `typing.Annotated`
+    |
+159 |     query: Annotated[str | None, Query(max_length=200)] = None,
+    -     performer: list[str] = Query(default=[]),
+160 +     performer: Annotated[list[str], Query()] = [],
+161 |     studio: list[str] = Query(default=[]),
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+B008 Do not perform function call `Query` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable
+   --> src\amane\api\routes\uncollected_scenes.py:160:28
+    |
+158 |     per_page: Annotated[int, Query(ge=1, le=100)] = 30,
+159 |     query: Annotated[str | None, Query(max_length=200)] = None,
+160 |     performer: list[str] = Query(default=[]),
+    |                            ^^^^^^^^^^^^^^^^^
+161 |     studio: list[str] = Query(default=[]),
+162 |     performer_name: Annotated[str | None, Query(max_length=200)] = None,
+    |
+
+FAST002 FastAPI dependency without `Annotated`
+   --> src\amane\api\routes\uncollected_scenes.py:161:5
+    |
+159 |     query: Annotated[str | None, Query(max_length=200)] = None,
+160 |     performer: list[str] = Query(default=[]),
+161 |     studio: list[str] = Query(default=[]),
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+162 |     performer_name: Annotated[str | None, Query(max_length=200)] = None,
+163 |     studio_name: Annotated[str | None, Query(max_length=200)] = None,
+    |
+help: Replace with `typing.Annotated`
+    |
+160 |     performer: list[str] = Query(default=[]),
+    -     studio: list[str] = Query(default=[]),
+161 +     studio: Annotated[list[str], Query()] = [],
+162 |     performer_name: Annotated[str | None, Query(max_length=200)] = None,
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+B008 Do not perform function call `Query` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable
+   --> src\amane\api\routes\uncollected_scenes.py:161:25
+    |
+159 |     query: Annotated[str | None, Query(max_length=200)] = None,
+160 |     performer: list[str] = Query(default=[]),
+161 |     studio: list[str] = Query(default=[]),
+    |                         ^^^^^^^^^^^^^^^^^
+162 |     performer_name: Annotated[str | None, Query(max_length=200)] = None,
+163 |     studio_name: Annotated[str | None, Query(max_length=200)] = None,
+    |
+
+FAST002 FastAPI dependency without `Annotated`
+  --> src\amane\api\routes\uncollected_streaming.py:89:5
+   |
+87 |     runtime: RuntimeDep,
+88 |     search: str = "",
+89 |     limit: int = Query(default=30, ge=1, le=200),
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+90 |     offset: int = Query(default=0, ge=0),
+91 | ) -> dict[str, Any]:
+   |
+help: Replace with `typing.Annotated`
+   |
+11 | from pathlib import Path
+   - from typing import Any, Literal
+12 + from typing import Any, Literal, Annotated
+13 | from urllib.parse import quote, quote_from_bytes, urlencode, urljoin, urlparse
+--------------------------------------------------------------------------------
+88 |     search: str = "",
+   -     limit: int = Query(default=30, ge=1, le=200),
+89 +     limit: Annotated[int, Query(ge=1, le=200)] = 30,
+90 |     offset: int = Query(default=0, ge=0),
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+FAST002 FastAPI dependency without `Annotated`
+  --> src\amane\api\routes\uncollected_streaming.py:90:5
+   |
+88 |     search: str = "",
+89 |     limit: int = Query(default=30, ge=1, le=200),
+90 |     offset: int = Query(default=0, ge=0),
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+91 | ) -> dict[str, Any]:
+92 |     return _mapping_store(runtime).list_entries(kind, search, limit, offset)
+   |
+help: Replace with `typing.Annotated`
+   |
+11 | from pathlib import Path
+   - from typing import Any, Literal
+12 + from typing import Any, Literal, Annotated
+13 | from urllib.parse import quote, quote_from_bytes, urlencode, urljoin, urlparse
+--------------------------------------------------------------------------------
+89 |     limit: int = Query(default=30, ge=1, le=200),
+   -     offset: int = Query(default=0, ge=0),
+90 +     offset: Annotated[int, Query(ge=0)] = 0,
+91 | ) -> dict[str, Any]:
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+FAST002 FastAPI dependency without `Annotated`
+   --> src\amane\api\routes\uncollected_streaming.py:199:5
+    |
+197 |     runtime: RuntimeDep,
+198 |     search: str = "",
+199 |     limit: int = Query(default=30, ge=1, le=200),
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+200 |     offset: int = Query(default=0, ge=0),
+201 | ) -> dict[str, Any]:
+    |
+help: Replace with `typing.Annotated`
+    |
+11  | from pathlib import Path
+    - from typing import Any, Literal
+12  + from typing import Any, Literal, Annotated
+13  | from urllib.parse import quote, quote_from_bytes, urlencode, urljoin, urlparse
+--------------------------------------------------------------------------------
+198 |     search: str = "",
+    -     limit: int = Query(default=30, ge=1, le=200),
+199 +     limit: Annotated[int, Query(ge=1, le=200)] = 30,
+200 |     offset: int = Query(default=0, ge=0),
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+FAST002 FastAPI dependency without `Annotated`
+   --> src\amane\api\routes\uncollected_streaming.py:200:5
+    |
+198 |     search: str = "",
+199 |     limit: int = Query(default=30, ge=1, le=200),
+200 |     offset: int = Query(default=0, ge=0),
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+201 | ) -> dict[str, Any]:
+202 |     return _heyzo_mapping_store(runtime).list_entries(kind, search, limit, offset)
+    |
+help: Replace with `typing.Annotated`
+    |
+11  | from pathlib import Path
+    - from typing import Any, Literal
+12  + from typing import Any, Literal, Annotated
+13  | from urllib.parse import quote, quote_from_bytes, urlencode, urljoin, urlparse
+--------------------------------------------------------------------------------
+199 |     limit: int = Query(default=30, ge=1, le=200),
+    -     offset: int = Query(default=0, ge=0),
+200 +     offset: Annotated[int, Query(ge=0)] = 0,
+201 | ) -> dict[str, Any]:
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+SIM114 [*] Combine `if` branches using logical `or` operator
+   --> src\amane\api\routes\uncollected_streaming.py:559:9
+    |
+557 |               if len(collected) >= total or page >= (total + page_size - 1) // page_size:
+558 |                   break
+559 | /         elif split_size is not None and len(rows) < split_size:
+560 | |             break
+561 | |         elif split_size is None and len(rows) < page_size:
+562 | |             break
+    | |_________________^
+563 |           if page > 200_000:
+564 |               break
+    |
+help: Combine `if` branches
+    |
+558 |                 break
+    -         elif split_size is not None and len(rows) < split_size:
+    -             break
+    -         elif split_size is None and len(rows) < page_size:
+559 +         elif split_size is not None and len(rows) < split_size or split_size is None and len(rows) < page_size:
+560 |             break
+    |
+
+FURB188 [*] Prefer `str.removeprefix()` over conditionally replacing with slice.
+   --> src\amane\api\routes\uncollected_streaming.py:624:5
+    |
+622 |           return ""
+623 |       normalized = value.strip()
+624 | /     if normalized.startswith("$D"):
+625 | |         normalized = normalized[2:]
+    | |___________________________________^
+626 |       if "T" not in normalized:
+627 |           return normalized
+    |
+help: Use removeprefix instead of assignment conditional upon startswith.
+    |
+623 |     normalized = value.strip()
+    -     if normalized.startswith("$D"):
+    -         normalized = normalized[2:]
+624 +     normalized = normalized.removeprefix("$D")
+625 |     if "T" not in normalized:
+    |
+
+FURB162 Unnecessary timezone replacement with zero offset
+   --> src\amane\api\routes\uncollected_streaming.py:629:39
+    |
+627 |         return normalized
+628 |     try:
+629 |         return datetime.fromisoformat(normalized.replace("Z", "+00:00")).date().isoformat()
+    |                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+630 |     except ValueError:
+631 |         return normalized
+    |
+help: Remove `.replace()` call
+    |
+628 |     try:
+    -         return datetime.fromisoformat(normalized.replace("Z", "+00:00")).date().isoformat()
+629 +         return datetime.fromisoformat(normalized).date().isoformat()
+630 |     except ValueError:
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+FURB167 [*] Use of regular expression alias `re.I`
+   --> src\amane\api\routes\uncollected_streaming.py:713:100
+    |
+711 |     """Parse Caribbeancom entries only; discard cards from other channels."""
+712 |     rows: dict[str, dict[str, Any]] = {}
+713 |     blocks = re.findall(r'<div\s+class=["\']entry["\'][^>]*>(.*?)(?:<!--\s*/\.entry\s*-->)', html, re.I | re.S)
+    |                                                                                                    ^^^^
+714 |     for block in blocks:
+715 |         channel = re.search(r'<div\b[^>]*class=["\']([^"\']*\btag-channel\b[^"\']*)["\']', block, re.I)
+    |
+help: Replace with `re.IGNORECASE`
+    |
+712 |     rows: dict[str, dict[str, Any]] = {}
+    -     blocks = re.findall(r'<div\s+class=["\']entry["\'][^>]*>(.*?)(?:<!--\s*/\.entry\s*-->)', html, re.I | re.S)
+713 +     blocks = re.findall(r'<div\s+class=["\']entry["\'][^>]*>(.*?)(?:<!--\s*/\.entry\s*-->)', html, re.IGNORECASE | re.S)
+714 |     for block in blocks:
+    |
+
+FURB167 [*] Use of regular expression alias `re.S`
+   --> src\amane\api\routes\uncollected_streaming.py:713:107
+    |
+711 |     """Parse Caribbeancom entries only; discard cards from other channels."""
+712 |     rows: dict[str, dict[str, Any]] = {}
+713 |     blocks = re.findall(r'<div\s+class=["\']entry["\'][^>]*>(.*?)(?:<!--\s*/\.entry\s*-->)', html, re.I | re.S)
+    |                                                                                                           ^^^^
+714 |     for block in blocks:
+715 |         channel = re.search(r'<div\b[^>]*class=["\']([^"\']*\btag-channel\b[^"\']*)["\']', block, re.I)
+    |
+help: Replace with `re.DOTALL`
+    |
+712 |     rows: dict[str, dict[str, Any]] = {}
+    -     blocks = re.findall(r'<div\s+class=["\']entry["\'][^>]*>(.*?)(?:<!--\s*/\.entry\s*-->)', html, re.I | re.S)
+713 +     blocks = re.findall(r'<div\s+class=["\']entry["\'][^>]*>(.*?)(?:<!--\s*/\.entry\s*-->)', html, re.I | re.DOTALL)
+714 |     for block in blocks:
+    |
+
+FURB167 [*] Use of regular expression alias `re.I`
+   --> src\amane\api\routes\uncollected_streaming.py:715:99
+    |
+713 |     blocks = re.findall(r'<div\s+class=["\']entry["\'][^>]*>(.*?)(?:<!--\s*/\.entry\s*-->)', html, re.I | re.S)
+714 |     for block in blocks:
+715 |         channel = re.search(r'<div\b[^>]*class=["\']([^"\']*\btag-channel\b[^"\']*)["\']', block, re.I)
+    |                                                                                                   ^^^^
+716 |         if not channel or "is-carib" not in channel.group(1).split():
+717 |             continue
+    |
+help: Replace with `re.IGNORECASE`
+    |
+714 |     for block in blocks:
+    -         channel = re.search(r'<div\b[^>]*class=["\']([^"\']*\btag-channel\b[^"\']*)["\']', block, re.I)
+715 +         channel = re.search(r'<div\b[^>]*class=["\']([^"\']*\btag-channel\b[^"\']*)["\']', block, re.IGNORECASE)
+716 |         if not channel or "is-carib" not in channel.group(1).split():
+    |
+
+FURB167 [*] Use of regular expression alias `re.I`
+   --> src\amane\api\routes\uncollected_streaming.py:718:97
+    |
+716 |         if not channel or "is-carib" not in channel.group(1).split():
+717 |             continue
+718 |         match = re.search(r'href=["\']/moviepages/([0-9]{6}-[0-9]{3})/index\.html["\']', block, re.I)
+    |                                                                                                 ^^^^
+719 |         if not match:
+720 |             continue
+    |
+help: Replace with `re.IGNORECASE`
+    |
+717 |             continue
+    -         match = re.search(r'href=["\']/moviepages/([0-9]{6}-[0-9]{3})/index\.html["\']', block, re.I)
+718 +         match = re.search(r'href=["\']/moviepages/([0-9]{6}-[0-9]{3})/index\.html["\']', block, re.IGNORECASE)
+719 |         if not match:
+    |
+
+FURB167 [*] Use of regular expression alias `re.I`
+   --> src\amane\api\routes\uncollected_streaming.py:722:102
+    |
+720 |             continue
+721 |         number = match.group(1)
+722 |         date = re.search(r'<div\s+class=["\']meta-data["\']>\s*(\d{4}-\d{2}-\d{2})\s*</div>', block, re.I)
+    |                                                                                                      ^^^^
+723 |         actors = [
+724 |             unescape(re.sub(r"<[^>]+>", "", value)).strip()
+    |
+help: Replace with `re.IGNORECASE`
+    |
+721 |         number = match.group(1)
+    -         date = re.search(r'<div\s+class=["\']meta-data["\']>\s*(\d{4}-\d{2}-\d{2})\s*</div>', block, re.I)
+722 +         date = re.search(r'<div\s+class=["\']meta-data["\']>\s*(\d{4}-\d{2}-\d{2})\s*</div>', block, re.IGNORECASE)
+723 |         actors = [
+    |
+
+FURB167 [*] Use of regular expression alias `re.I`
+   --> src\amane\api\routes\uncollected_streaming.py:725:140
+    |
+723 | …
+724 | …
+725 | …\s*<span[^>]*itemprop=["\']name["\'][^>]*>(.*?)</span>', block, re.I | re.S)
+    |                                                                  ^^^^
+726 | …
+727 | …
+    |
+help: Replace with `re.IGNORECASE`
+    |
+724 |             unescape(re.sub(r"<[^>]+>", "", value)).strip()
+    -             for value in re.findall(r'<a[^>]*itemprop=["\']actor["\'][^>]*>\s*<span[^>]*itemprop=["\']name["\'][^>]*>(.*?)</span>', block, re.I | re.S)
+725 +             for value in re.findall(r'<a[^>]*itemprop=["\']actor["\'][^>]*>\s*<span[^>]*itemprop=["\']name["\'][^>]*>(.*?)</span>', block, re.IGNORECASE | re.S)
+726 |         ]
+    |
+
+FURB167 [*] Use of regular expression alias `re.S`
+   --> src\amane\api\routes\uncollected_streaming.py:725:147
+    |
+723 | …
+724 | …
+725 | …n[^>]*itemprop=["\']name["\'][^>]*>(.*?)</span>', block, re.I | re.S)
+    |                                                                  ^^^^
+726 | …
+727 | …
+    |
+help: Replace with `re.DOTALL`
+    |
+724 |             unescape(re.sub(r"<[^>]+>", "", value)).strip()
+    -             for value in re.findall(r'<a[^>]*itemprop=["\']actor["\'][^>]*>\s*<span[^>]*itemprop=["\']name["\'][^>]*>(.*?)</span>', block, re.I | re.S)
+725 +             for value in re.findall(r'<a[^>]*itemprop=["\']actor["\'][^>]*>\s*<span[^>]*itemprop=["\']name["\'][^>]*>(.*?)</span>', block, re.I | re.DOTALL)
+726 |         ]
+    |
+
+FURB167 [*] Use of regular expression alias `re.S`
+   --> src\amane\api\routes\uncollected_streaming.py:738:59
+    |
+736 | def _caribbeancom_total_count(html: str) -> int | None:
+737 |     text = unescape(re.sub(r"<[^>]+>", " ", html))
+738 |     match = re.search(r"検索結果.{0,120}?([\d,]+)\s*件", text, re.S)
+    |                                                                ^^^^
+739 |     if not match:
+740 |         match = re.search(r"([\d,]+)\s*件.{0,80}?検索結果", text, re.S)
+    |
+help: Replace with `re.DOTALL`
+    |
+737 |     text = unescape(re.sub(r"<[^>]+>", " ", html))
+    -     match = re.search(r"検索結果.{0,120}?([\d,]+)\s*件", text, re.S)
+738 +     match = re.search(r"検索結果.{0,120}?([\d,]+)\s*件", text, re.DOTALL)
+739 |     if not match:
+    |
+
+FURB167 [*] Use of regular expression alias `re.S`
+   --> src\amane\api\routes\uncollected_streaming.py:740:62
+    |
+738 |     match = re.search(r"検索結果.{0,120}?([\d,]+)\s*件", text, re.S)
+739 |     if not match:
+740 |         match = re.search(r"([\d,]+)\s*件.{0,80}?検索結果", text, re.S)
+    |                                                                   ^^^^
+741 |     if not match:
+742 |         return None
+    |
+help: Replace with `re.DOTALL`
+    |
+739 |     if not match:
+    -         match = re.search(r"([\d,]+)\s*件.{0,80}?検索結果", text, re.S)
+740 +         match = re.search(r"([\d,]+)\s*件.{0,80}?検索結果", text, re.DOTALL)
+741 |     if not match:
+    |
+
+FURB167 [*] Use of regular expression alias `re.I`
+   --> src\amane\api\routes\uncollected_streaming.py:752:13
+    |
+750 |             r'<div\s+class=["\']entry["\'][^>]*>(.*?)(?:<!--\s*/\.entry\s*-->)',
+751 |             html,
+752 |             re.I | re.S,
+    |             ^^^^
+753 |         )
+754 |     )
+    |
+help: Replace with `re.IGNORECASE`
+    |
+751 |             html,
+    -             re.I | re.S,
+752 +             re.IGNORECASE | re.S,
+753 |         )
+    |
+
+FURB167 [*] Use of regular expression alias `re.S`
+   --> src\amane\api\routes\uncollected_streaming.py:752:20
+    |
+750 |             r'<div\s+class=["\']entry["\'][^>]*>(.*?)(?:<!--\s*/\.entry\s*-->)',
+751 |             html,
+752 |             re.I | re.S,
+    |                    ^^^^
+753 |         )
+754 |     )
+    |
+help: Replace with `re.DOTALL`
+    |
+751 |             html,
+    -             re.I | re.S,
+752 +             re.I | re.DOTALL,
+753 |         )
+    |
+
+FAST002 FastAPI dependency without `Annotated`
+    --> src\amane\api\routes\uncollected_streaming.py:1061:5
+     |
+1059 |     repo: RepoDep,
+1060 |     runtime: RuntimeDep,
+1061 |     page: int = Query(default=1, ge=1),
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1062 |     per_page: int = Query(default=30, ge=1, le=100),
+1063 |     source: list[StreamingSource] = Query(default=[]),
+     |
+help: Replace with `typing.Annotated`
+     |
+11   | from pathlib import Path
+     - from typing import Any, Literal
+12   + from typing import Any, Literal, Annotated
+13   | from urllib.parse import quote, quote_from_bytes, urlencode, urljoin, urlparse
+--------------------------------------------------------------------------------
+1060 |     runtime: RuntimeDep,
+     -     page: int = Query(default=1, ge=1),
+1061 +     page: Annotated[int, Query(ge=1)] = 1,
+1062 |     per_page: int = Query(default=30, ge=1, le=100),
+     |
+note: This is an unsafe fix and may change runtime behavior
+
+FAST002 FastAPI dependency without `Annotated`
+    --> src\amane\api\routes\uncollected_streaming.py:1062:5
+     |
+1060 |     runtime: RuntimeDep,
+1061 |     page: int = Query(default=1, ge=1),
+1062 |     per_page: int = Query(default=30, ge=1, le=100),
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1063 |     source: list[StreamingSource] = Query(default=[]),
+1064 |     query: str = Query(default="", max_length=200),
+     |
+help: Replace with `typing.Annotated`
+     |
+11   | from pathlib import Path
+     - from typing import Any, Literal
+12   + from typing import Any, Literal, Annotated
+13   | from urllib.parse import quote, quote_from_bytes, urlencode, urljoin, urlparse
+--------------------------------------------------------------------------------
+1061 |     page: int = Query(default=1, ge=1),
+     -     per_page: int = Query(default=30, ge=1, le=100),
+1062 +     per_page: Annotated[int, Query(ge=1, le=100)] = 30,
+1063 |     source: list[StreamingSource] = Query(default=[]),
+     |
+note: This is an unsafe fix and may change runtime behavior
+
+FAST002 FastAPI dependency without `Annotated`
+    --> src\amane\api\routes\uncollected_streaming.py:1063:5
+     |
+1061 |     page: int = Query(default=1, ge=1),
+1062 |     per_page: int = Query(default=30, ge=1, le=100),
+1063 |     source: list[StreamingSource] = Query(default=[]),
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1064 |     query: str = Query(default="", max_length=200),
+1065 |     performer: list[str] = Query(default=[]),
+     |
+help: Replace with `typing.Annotated`
+     |
+11   | from pathlib import Path
+     - from typing import Any, Literal
+12   + from typing import Any, Literal, Annotated
+13   | from urllib.parse import quote, quote_from_bytes, urlencode, urljoin, urlparse
+--------------------------------------------------------------------------------
+1062 |     per_page: int = Query(default=30, ge=1, le=100),
+     -     source: list[StreamingSource] = Query(default=[]),
+1063 +     source: Annotated[list[StreamingSource], Query()] = [],
+1064 |     query: str = Query(default="", max_length=200),
+     |
+note: This is an unsafe fix and may change runtime behavior
+
+B008 Do not perform function call `Query` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable
+    --> src\amane\api\routes\uncollected_streaming.py:1063:37
+     |
+1061 |     page: int = Query(default=1, ge=1),
+1062 |     per_page: int = Query(default=30, ge=1, le=100),
+1063 |     source: list[StreamingSource] = Query(default=[]),
+     |                                     ^^^^^^^^^^^^^^^^^
+1064 |     query: str = Query(default="", max_length=200),
+1065 |     performer: list[str] = Query(default=[]),
+     |
+
+FAST002 FastAPI dependency without `Annotated`
+    --> src\amane\api\routes\uncollected_streaming.py:1064:5
+     |
+1062 |     per_page: int = Query(default=30, ge=1, le=100),
+1063 |     source: list[StreamingSource] = Query(default=[]),
+1064 |     query: str = Query(default="", max_length=200),
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1065 |     performer: list[str] = Query(default=[]),
+1066 | ) -> StreamingSceneListResponse:
+     |
+help: Replace with `typing.Annotated`
+     |
+11   | from pathlib import Path
+     - from typing import Any, Literal
+12   + from typing import Any, Literal, Annotated
+13   | from urllib.parse import quote, quote_from_bytes, urlencode, urljoin, urlparse
+--------------------------------------------------------------------------------
+1063 |     source: list[StreamingSource] = Query(default=[]),
+     -     query: str = Query(default="", max_length=200),
+1064 +     query: Annotated[str, Query(max_length=200)] = "",
+1065 |     performer: list[str] = Query(default=[]),
+     |
+note: This is an unsafe fix and may change runtime behavior
+
+FAST002 FastAPI dependency without `Annotated`
+    --> src\amane\api\routes\uncollected_streaming.py:1065:5
+     |
+1063 |     source: list[StreamingSource] = Query(default=[]),
+1064 |     query: str = Query(default="", max_length=200),
+1065 |     performer: list[str] = Query(default=[]),
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1066 | ) -> StreamingSceneListResponse:
+1067 |     items, total = await repo.list_uncollected_streaming_scenes(
+     |
+help: Replace with `typing.Annotated`
+     |
+11   | from pathlib import Path
+     - from typing import Any, Literal
+12   + from typing import Any, Literal, Annotated
+13   | from urllib.parse import quote, quote_from_bytes, urlencode, urljoin, urlparse
+--------------------------------------------------------------------------------
+1064 |     query: str = Query(default="", max_length=200),
+     -     performer: list[str] = Query(default=[]),
+1065 +     performer: Annotated[list[str], Query()] = [],
+1066 | ) -> StreamingSceneListResponse:
+     |
+note: This is an unsafe fix and may change runtime behavior
+
+B008 Do not perform function call `Query` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable
+    --> src\amane\api\routes\uncollected_streaming.py:1065:28
+     |
+1063 |     source: list[StreamingSource] = Query(default=[]),
+1064 |     query: str = Query(default="", max_length=200),
+1065 |     performer: list[str] = Query(default=[]),
+     |                            ^^^^^^^^^^^^^^^^^
+1066 | ) -> StreamingSceneListResponse:
+1067 |     items, total = await repo.list_uncollected_streaming_scenes(
+     |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> src\amane\api\routes\western_subscriptions.py:1:1
+   |
+ 1 | / from datetime import UTC, date as Date
+ 2 | | from typing import Annotated, Any, Literal
+ 3 | |
+ 4 | | from fastapi import APIRouter, HTTPException, Query
+ 5 | | from pydantic import BaseModel, Field, model_validator
+ 6 | |
+ 7 | | from ...db.models import WesternSubscriptionTask
+ 8 | | from ...enums import ActorGender
+ 9 | | from ...media.resource_refs import invalidate_removed_resource_urls
+10 | | from ..deps import RepoDep, RuntimeDep
+   | |______________________________________^
+11 |
+12 |   router = APIRouter(prefix="/western-subscriptions", tags=["western-subscriptions"])
+   |
+help: Organize imports
+  |
+  - from datetime import UTC, date as Date
+1 + from datetime import UTC
+2 + from datetime import date as Date
+3 | from typing import Annotated, Any, Literal
+  |
+
+UP037 [*] Remove quotes from type annotation
+  --> src\amane\api\routes\western_subscriptions.py:36:40
+   |
+35 |     @model_validator(mode="after")
+36 |     def validate_subscription(self) -> "WesternSubscriptionTaskRequest":
+   |                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+37 |         self.performer = self.performer.strip()
+38 |         self.studio = self.studio.strip()
+   |
+help: Remove quotes
+   |
+35 |     @model_validator(mode="after")
+   -     def validate_subscription(self) -> "WesternSubscriptionTaskRequest":
+36 +     def validate_subscription(self) -> WesternSubscriptionTaskRequest:
+37 |         self.performer = self.performer.strip()
+   |
+
+FAST002 FastAPI dependency without `Annotated`
+   --> src\amane\api\routes\western_subscriptions.py:315:5
+    |
+313 |     page: Annotated[int, Query(ge=1)] = 1,
+314 |     per_page: Annotated[int, Query(ge=1, le=100)] = 30,
+315 |     performer: list[str] = Query(default=[]),
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+316 |     studio: list[str] = Query(default=[]),
+317 |     performer_name: Annotated[str | None, Query(max_length=200)] = None,
+    |
+help: Replace with `typing.Annotated`
+    |
+314 |     per_page: Annotated[int, Query(ge=1, le=100)] = 30,
+    -     performer: list[str] = Query(default=[]),
+315 +     performer: Annotated[list[str], Query()] = [],
+316 |     studio: list[str] = Query(default=[]),
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+B008 Do not perform function call `Query` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable
+   --> src\amane\api\routes\western_subscriptions.py:315:28
+    |
+313 |     page: Annotated[int, Query(ge=1)] = 1,
+314 |     per_page: Annotated[int, Query(ge=1, le=100)] = 30,
+315 |     performer: list[str] = Query(default=[]),
+    |                            ^^^^^^^^^^^^^^^^^
+316 |     studio: list[str] = Query(default=[]),
+317 |     performer_name: Annotated[str | None, Query(max_length=200)] = None,
+    |
+
+FAST002 FastAPI dependency without `Annotated`
+   --> src\amane\api\routes\western_subscriptions.py:316:5
+    |
+314 |     per_page: Annotated[int, Query(ge=1, le=100)] = 30,
+315 |     performer: list[str] = Query(default=[]),
+316 |     studio: list[str] = Query(default=[]),
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+317 |     performer_name: Annotated[str | None, Query(max_length=200)] = None,
+318 |     studio_name: Annotated[str | None, Query(max_length=200)] = None,
+    |
+help: Replace with `typing.Annotated`
+    |
+315 |     performer: list[str] = Query(default=[]),
+    -     studio: list[str] = Query(default=[]),
+316 +     studio: Annotated[list[str], Query()] = [],
+317 |     performer_name: Annotated[str | None, Query(max_length=200)] = None,
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+B008 Do not perform function call `Query` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable
+   --> src\amane\api\routes\western_subscriptions.py:316:25
+    |
+314 |     per_page: Annotated[int, Query(ge=1, le=100)] = 30,
+315 |     performer: list[str] = Query(default=[]),
+316 |     studio: list[str] = Query(default=[]),
+    |                         ^^^^^^^^^^^^^^^^^
+317 |     performer_name: Annotated[str | None, Query(max_length=200)] = None,
+318 |     studio_name: Annotated[str | None, Query(max_length=200)] = None,
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> src\amane\app\bootstrap.py:3:1
+   |
+ 1 |   """组装并启停完整运行时 (无 FastAPI). HTTP lifespan 将 runtime 写入 ``app.state.runtime``; CLI/测试可直接 ``await start_app()``."""
+ 2 |
+ 3 | / from __future__ import annotations
+ 4 | |
+ 5 | | import asyncio
+ 6 | | from contextlib import suppress
+ 7 | | from dataclasses import dataclass, field
+ 8 | | from pathlib import Path
+ 9 | | from typing import TYPE_CHECKING
+10 | |
+11 | | import structlog
+12 | | from httpx2 import AsyncClient, Timeout
+13 | |
+14 | | from ..config import SAFE_DIRS_ALLOW_ALL, ColdSettings, ConfigManager
+15 | | from ..config.token import resolve_api_token, resolve_image_token
+16 | | from ..db.embeddings import EmbeddingStore
+17 | | from ..db.engine import create_async_engine_from_path
+18 | | from ..db.profiling import DbLogPolicy
+19 | | from ..db.repository import Repository
+20 | | from ..events import EventBus
+21 | | from ..handlers import LibraryTaskLocks
+22 | | from ..library import InventoryStore
+23 | | from ..llm import LLMRequestScheduler, TranslationCache, TranslationCoalescer
+24 | | from ..media import ResourceStore
+25 | | from ..media.temporary_image_cache import TemporaryImageCache
+26 | | from ..observability import setup_logging
+27 | | from ..playback import PlaybackFactory, PlaybackState
+28 | | from ..plugins.manager import PluginManager
+29 | | from ..release import ReleaseChecker
+30 | | from ..scheduler.cron import CronScheduler
+31 | | from ..scheduler.feeds import FeedService
+32 | | from ..scheduler.service import WatcherService
+33 | | from ..scheduler.strm_sync import StrmSyncService
+34 | | from ..scheduler.worker import AsyncWorker
+35 | | from ..scheduler.western_subscriptions import WesternSubscriptionService
+36 | | from ..semantic import SemanticService
+37 | | from ..saved_queries import SavedQueryService
+38 | | from ..utils.random_logging import run_random_logging
+39 | | from .proxy_failure_cache import ProxyFailureCache
+40 | | from .runtime import AppRuntime, build_handlers, build_network_stack, build_r18_db
+   | |__________________________________________________________________________________^
+41 |
+42 |   if TYPE_CHECKING:
+   |
+help: Organize imports
+   |
+29 | from ..release import ReleaseChecker
+30 + from ..saved_queries import SavedQueryService
+31 | from ..scheduler.cron import CronScheduler
+32 | from ..scheduler.feeds import FeedService
+33 | from ..scheduler.service import WatcherService
+34 | from ..scheduler.strm_sync import StrmSyncService
+35 + from ..scheduler.western_subscriptions import WesternSubscriptionService
+36 | from ..scheduler.worker import AsyncWorker
+   - from ..scheduler.western_subscriptions import WesternSubscriptionService
+37 | from ..semantic import SemanticService
+   - from ..saved_queries import SavedQueryService
+38 | from ..utils.random_logging import run_random_logging
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> src\amane\app\runtime.py:3:1
+   |
+ 1 |   """经 ``app.state.runtime`` / ``RuntimeDep`` 注入. ``apply_rebuild()`` 在 HotSettings 变更时重建依赖热配置的对象."""
+ 2 |
+ 3 | / import asyncio
+ 4 | | import logging
+ 5 | | from contextlib import suppress
+ 6 | | from dataclasses import dataclass, field
+ 7 | | from pathlib import Path
+ 8 | | from typing import TYPE_CHECKING, Any
+ 9 | |
+10 | | import httpx2 as httpx
+11 | | import structlog
+12 | |
+13 | | from ..config import R18Config
+14 | | from ..crawlers import actor_registry, registry
+15 | | from ..crawlers.base import CrawlerProfile
+16 | | from ..crawlers.factory import CrawlerFactory
+17 | | from ..crawlers.http import HttpClient
+18 | | from ..crawlers.r18dev import R18Database
+19 | | from ..db.models import TaskType
+20 | | from ..enums import BrowserBackendName, BrowserMode, SiteName
+21 | | from ..handlers import (
+22 | |     ActorPushHandler,
+23 | |     ActorScrapeHandler,
+24 | |     CleanupHandler,
+25 | |     DeleteHandler,
+26 | |     LibraryTaskLocks,
+27 | |     OrganizeHandler,
+28 | |     R18ImportHandler,
+29 | |     RefreshHandler,
+30 | |     RescrapeHandler,
+31 | |     ScanInvalidHandler,
+32 | |     ScrapeHandler,
+33 | |     SemanticBenchmarkHandler,
+34 | |     SemanticIndexHandler,
+35 | |     UpscaleHandler,
+36 | | )
+37 | | from ..library import InventoryStore
+38 | | from ..llm import LLMRequestScheduler, TranslationCache, TranslationCoalescer, build_translator
+39 | | from ..mappings.actor_store import ActorMappingStore
+40 | | from ..mappings.dmm_text_store import DmmTextMappingStore
+41 | | from ..mappings.store import NumberMappingStore
+42 | | from ..media.temporary_image_cache import TemporaryImageCache
+43 | | from ..media.watermarks import user_watermark_dir
+44 | | from ..net.browser import BrowserPool
+45 | | from ..net.http import RateLimiters, WebClient, site_proxy_overrides
+46 | | from ..playback import PlaybackFactory, PlaybackState
+47 | | from ..plugins.manager import PluginManager
+48 | | from ..plugins.packaging import install_plugin_path, install_plugin_zip, uninstall_plugin_tree
+49 | | from ..scheduler.worker import MAIN_LOOP_STOP_TIMEOUT, AsyncWorker
+50 | | from ..scheduler.western_subscriptions import WesternSubscriptionService
+51 | | from ..semantic import SemanticService
+52 | | from ..saved_queries import SavedQueryService
+53 | | from ..tags.mapping import TagMappingStore
+   | |__________________________________________^
+54 |
+55 |   if TYPE_CHECKING:
+   |
+help: Organize imports
+   |
+48 | from ..plugins.packaging import install_plugin_path, install_plugin_zip, uninstall_plugin_tree
+49 + from ..saved_queries import SavedQueryService
+50 + from ..scheduler.western_subscriptions import WesternSubscriptionService
+51 | from ..scheduler.worker import MAIN_LOOP_STOP_TIMEOUT, AsyncWorker
+   - from ..scheduler.western_subscriptions import WesternSubscriptionService
+52 | from ..semantic import SemanticService
+   - from ..saved_queries import SavedQueryService
+53 | from ..tags.mapping import TagMappingStore
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> src\amane\config\__init__.py:1:1
+   |
+ 1 | / from .manager import (
+ 2 | |     SAFE_DIRS_ALLOW_ALL,
+ 3 | |     ActorScrapingConfig,
+ 4 | |     BrowserConfig,
+ 5 | |     ColdSettings,
+ 6 | |     ConfigManager,
+ 7 | |     DownloadableResource,
+ 8 | |     HotSettings,
+ 9 | |     LLMConfig,
+10 | |     LoggingConfig,
+11 | |     MediaServerConfig,
+12 | |     MosaicRulesConfig,
+13 | |     NetworkConfig,
+14 | |     PluginConfig,
+15 | |     R18Config,
+16 | |     ScrapingConfig,
+17 | |     SemanticConfig,
+18 | |     SavedQueryConfig,
+19 | |     SiteConfig,
+20 | |     SrConfig,
+21 | |     WatcherConfig,
+22 | |     WatermarkConfig,
+23 | |     WorkerConfig,
+24 | | )
+   | |_^
+25 |
+26 |   __all__ = [
+   |
+help: Organize imports
+   |
+15 |     R18Config,
+16 +     SavedQueryConfig,
+17 |     ScrapingConfig,
+18 |     SemanticConfig,
+   -     SavedQueryConfig,
+19 |     SiteConfig,
+   |
+
+RUF022 [*] `__all__` is not sorted
+  --> src\amane\config\__init__.py:26:11
+   |
+24 |   )
+25 |
+26 |   __all__ = [
+   |  ___________^
+27 | |     "SAFE_DIRS_ALLOW_ALL",
+28 | |     "ActorScrapingConfig",
+29 | |     "BrowserConfig",
+30 | |     "ColdSettings",
+31 | |     "ConfigManager",
+32 | |     "DownloadableResource",
+33 | |     "HotSettings",
+34 | |     "LLMConfig",
+35 | |     "LoggingConfig",
+36 | |     "MediaServerConfig",
+37 | |     "MosaicRulesConfig",
+38 | |     "NetworkConfig",
+39 | |     "PluginConfig",
+40 | |     "R18Config",
+41 | |     "ScrapingConfig",
+42 | |     "SemanticConfig",
+43 | |     "SavedQueryConfig",
+44 | |     "SiteConfig",
+45 | |     "SrConfig",
+46 | |     "WatcherConfig",
+47 | |     "WatermarkConfig",
+48 | |     "WorkerConfig",
+49 | | ]
+   | |_^
+help: Apply an isort-style sorting to `__all__`
+   |
+40 |     "R18Config",
+41 +     "SavedQueryConfig",
+42 |     "ScrapingConfig",
+43 |     "SemanticConfig",
+   -     "SavedQueryConfig",
+44 |     "SiteConfig",
+   |
+
+PERF102 When using only the values of a dict use the `values()` method
+  --> src\amane\db\migrations\versions\f17a6c2d9e40_streaming_number_global_unique.py:35:31
+   |
+33 |         grouped.setdefault(str(row["number"]), []).append(row)
+34 |
+35 |     for number, duplicates in grouped.items():
+   |                               ^^^^^^^^^^^^^
+36 |         if len(duplicates) < 2:
+37 |             continue
+   |
+help: Replace `.items()` with `.values()`
+   |
+34 |
+   -     for number, duplicates in grouped.items():
+35 +     for duplicates in grouped.values():
+36 |         if len(duplicates) < 2:
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> src\amane\db\repos\__init__.py:3:1
+   |
+ 1 |   """包外从 ``amane.db`` 导入 ``Repository`` / ``FacetItem``. ``facet_helpers`` 不在本包导出面."""
+ 2 |
+ 3 | / from .base import RepositoryMixinBase
+ 4 | | from .facets import FacetsRepoMixin
+ 5 | | from .feeds import FeedsRepoMixin
+ 6 | | from .libraries import LibrariesRepoMixin
+ 7 | | from .media import MediaRepoMixin
+ 8 | | from .metadata import MetadataRepoMixin
+ 9 | | from .oshash import OshashRepoMixin
+10 | | from .schedules import SchedulesRepoMixin
+11 | | from .saved_queries import SavedQueriesRepoMixin
+12 | | from .tasks import TasksRepoMixin
+13 | | from .uncollected_aventertainments_scenes import UncollectedAventertainmentsScenesRepoMixin
+14 | | from .uncollected_dmm_scenes import UncollectedDmmScenesRepoMixin
+15 | | from .uncollected_scenes import UncollectedScenesRepoMixin
+16 | | from .uncollected_streaming_scenes import UncollectedStreamingScenesRepoMixin
+17 | | from .western_subscriptions import WesternSubscriptionsRepoMixin
+   | |________________________________________________________________^
+18 |
+19 |   __all__ = [
+   |
+help: Organize imports
+   |
+9  | from .oshash import OshashRepoMixin
+10 + from .saved_queries import SavedQueriesRepoMixin
+11 | from .schedules import SchedulesRepoMixin
+   - from .saved_queries import SavedQueriesRepoMixin
+12 | from .tasks import TasksRepoMixin
+   |
+
+RUF022 [*] `__all__` is not sorted
+  --> src\amane\db\repos\__init__.py:19:11
+   |
+17 |   from .western_subscriptions import WesternSubscriptionsRepoMixin
+18 |
+19 |   __all__ = [
+   |  ___________^
+20 | |     "FacetsRepoMixin",
+21 | |     "FeedsRepoMixin",
+22 | |     "LibrariesRepoMixin",
+23 | |     "MediaRepoMixin",
+24 | |     "MetadataRepoMixin",
+25 | |     "OshashRepoMixin",
+26 | |     "RepositoryMixinBase",
+27 | |     "SchedulesRepoMixin",
+28 | |     "SavedQueriesRepoMixin",
+29 | |     "TasksRepoMixin",
+30 | |     "UncollectedAventertainmentsScenesRepoMixin",
+31 | |     "UncollectedDmmScenesRepoMixin",
+32 | |     "UncollectedScenesRepoMixin",
+33 | |     "UncollectedStreamingScenesRepoMixin",
+34 | |     "WesternSubscriptionsRepoMixin",
+35 | | ]
+   | |_^
+help: Apply an isort-style sorting to `__all__`
+   |
+26 |     "RepositoryMixinBase",
+27 +     "SavedQueriesRepoMixin",
+28 |     "SchedulesRepoMixin",
+   -     "SavedQueriesRepoMixin",
+29 |     "TasksRepoMixin",
+   |
+
+F401 [*] `sqlalchemy.or_` imported but unused
+ --> src\amane\db\repos\uncollected_streaming_scenes.py:7:30
+  |
+5 | from typing import Any
+6 |
+7 | from sqlalchemy import func, or_
+  |                              ^^^
+8 | from sqlmodel import col, select
+  |
+help: Remove unused import: `sqlalchemy.or_`
+  |
+6 |
+  - from sqlalchemy import func, or_
+7 + from sqlalchemy import func
+8 | from sqlmodel import col, select
+  |
+
+F401 [*] `re` imported but unused
+ --> src\amane\handlers\file.py:2:8
+  |
+1 | import os
+2 | import re
+  |        ^^
+3 | import shutil
+4 | from collections.abc import Mapping, Sequence
+  |
+help: Remove unused import: `re`
+  |
+1 | import os
+  - import re
+2 | import shutil
+  |
+
+E402 Module level import not at top of file
+  --> src\amane\handlers\scrape.py:32:1
+   |
+30 | # Backward-compatible private alias for existing handler tests and integrations.
+31 | _map_search_number = map_search_number
+32 | from ..plugins.models import SourceDescriptor, SourceTrait
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+33 | from ..utils.litepan_strm import read_litepan_115_file_id
+34 | from ..utils.oshash import compute_oshash
+   |
+help: Move module level imports to top of file
+
+E402 Module level import not at top of file
+  --> src\amane\handlers\scrape.py:33:1
+   |
+31 | _map_search_number = map_search_number
+32 | from ..plugins.models import SourceDescriptor, SourceTrait
+33 | from ..utils.litepan_strm import read_litepan_115_file_id
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+34 | from ..utils.oshash import compute_oshash
+35 | from ..utils.threads import existing_disk_path
+   |
+help: Move module level imports to top of file
+
+E402 Module level import not at top of file
+  --> src\amane\handlers\scrape.py:34:1
+   |
+32 | from ..plugins.models import SourceDescriptor, SourceTrait
+33 | from ..utils.litepan_strm import read_litepan_115_file_id
+34 | from ..utils.oshash import compute_oshash
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+35 | from ..utils.threads import existing_disk_path
+36 | from ._common import ensure_oshash, finalize_media_file
+   |
+help: Move module level imports to top of file
+
+E402 Module level import not at top of file
+  --> src\amane\handlers\scrape.py:35:1
+   |
+33 | from ..utils.litepan_strm import read_litepan_115_file_id
+34 | from ..utils.oshash import compute_oshash
+35 | from ..utils.threads import existing_disk_path
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+36 | from ._common import ensure_oshash, finalize_media_file
+37 | from .models import ActorScrapePayload, CacheKind, OrganizePayload, ScrapePayload, ScrapeResult
+   |
+help: Move module level imports to top of file
+
+E402 Module level import not at top of file
+  --> src\amane\handlers\scrape.py:36:1
+   |
+34 | from ..utils.oshash import compute_oshash
+35 | from ..utils.threads import existing_disk_path
+36 | from ._common import ensure_oshash, finalize_media_file
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+37 | from .models import ActorScrapePayload, CacheKind, OrganizePayload, ScrapePayload, ScrapeResult
+38 | from .protocol import FollowupTask, TaskHandler, TaskResult
+   |
+help: Move module level imports to top of file
+
+E402 Module level import not at top of file
+  --> src\amane\handlers\scrape.py:37:1
+   |
+35 | from ..utils.threads import existing_disk_path
+36 | from ._common import ensure_oshash, finalize_media_file
+37 | from .models import ActorScrapePayload, CacheKind, OrganizePayload, ScrapePayload, ScrapeResult
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+38 | from .protocol import FollowupTask, TaskHandler, TaskResult
+   |
+help: Move module level imports to top of file
+
+E402 Module level import not at top of file
+  --> src\amane\handlers\scrape.py:38:1
+   |
+36 | from ._common import ensure_oshash, finalize_media_file
+37 | from .models import ActorScrapePayload, CacheKind, OrganizePayload, ScrapePayload, ScrapeResult
+38 | from .protocol import FollowupTask, TaskHandler, TaskResult
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+39 |
+40 | if TYPE_CHECKING:
+   |
+help: Move module level imports to top of file
+
+SIM102 Use a single `if` statement instead of nested `if` statements
+   --> src\amane\handlers\scrape.py:134:13
+    |
+132 |               if identity_metadata is None:
+133 |                   return TaskResult(success=False, error=f"Metadata {payload.metadata_id} 不存在")
+134 | /             if content_type == ContentType.WESTERN and payload.theporndb_uuid:
+135 | |                 # 强制刮削按调用方指定的 Metadata ID 锁定目标; 不预先按 UUID 查询本地作品.
+136 | |                 if identity_metadata.theporndb_uuid and (
+137 | |                     payload.theporndb_uuid.casefold() != identity_metadata.theporndb_uuid.casefold()
+138 | |                 ):
+    | |__________________^
+139 |                       return TaskResult(success=False, error="指定的 ThePornDB UUID 与目标 Metadata 的身份不一致")
+140 |               match_number = identity_metadata.number
+    |
+help: Combine `if` statements using `and`
+
+PERF401 Use a list comprehension to create a transformed list
+   --> src\amane\handlers\scrape.py:465:17
+    |
+463 |             site_results = []
+464 |             for site in route:
+465 |                 site_results.append(await _fetch_streaming_site(site))
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+466 |             queried = [name for one in site_results if one is not None for name in one.sites_queried]
+467 |             failed = [name for one in site_results if one is not None for name in one.failed_sites]
+    |
+help: Replace for loop with list comprehension
+
+RUF022 [*] `__all__` is not sorted
+  --> src\amane\llm\__init__.py:9:11
+   |
+ 7 |   from .translator import TARGET_LANG_PLACEHOLDER, LLMTranslator, build_system_prompt, build_translator
+ 8 |
+ 9 |   __all__ = [
+   |  ___________^
+10 | |     "TARGET_LANG_PLACEHOLDER",
+11 | |     "LLMTranslator",
+12 | |     "LLMQueueTimeout",
+13 | |     "LLMRequestScheduler",
+14 | |     "LLMRequestTimeout",
+15 | |     "TranslationCache",
+16 | |     "TranslationCoalescer",
+17 | |     "Translator",
+18 | |     "build_model",
+19 | |     "run_model_request",
+20 | |     "run_model_text_request",
+21 | |     "build_system_prompt",
+22 | |     "build_translator",
+23 | | ]
+   | |_^
+help: Apply an isort-style sorting to `__all__`
+   |
+10 |     "TARGET_LANG_PLACEHOLDER",
+   -     "LLMTranslator",
+11 |     "LLMQueueTimeout",
+12 |     "LLMRequestScheduler",
+13 |     "LLMRequestTimeout",
+14 +     "LLMTranslator",
+15 |     "TranslationCache",
+16 |     "TranslationCoalescer",
+17 |     "Translator",
+18 |     "build_model",
+19 +     "build_system_prompt",
+20 +     "build_translator",
+21 |     "run_model_request",
+22 |     "run_model_text_request",
+   -     "build_system_prompt",
+   -     "build_translator",
+23 | ]
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> src\amane\scheduler\western_subscriptions.py:1:1
+   |
+ 1 | / from __future__ import annotations
+ 2 | |
+ 3 | | import asyncio
+ 4 | | from collections import deque
+ 5 | | from datetime import UTC, date as Date, datetime, timedelta
+ 6 | | from typing import TYPE_CHECKING, Any
+ 7 | |
+ 8 | | import structlog
+ 9 | | from httpx2 import AsyncClient, Timeout
+10 | |
+11 | | from ..enums import SiteName
+   | |____________________________^
+12 |
+13 |   if TYPE_CHECKING:
+   |
+help: Organize imports
+  |
+4 | from collections import deque
+  - from datetime import UTC, date as Date, datetime, timedelta
+5 + from datetime import UTC, datetime, timedelta
+6 + from datetime import date as Date
+7 | from typing import TYPE_CHECKING, Any
+  |
+
+SIM105 Use `contextlib.suppress(asyncio.CancelledError)` instead of `try`-`except`-`pass`
+   --> src\amane\scheduler\western_subscriptions.py:118:17
+    |
+116 |                   logger.warning("western subscription worker did not drain before shutdown")
+117 |                   self._worker_task.cancel()
+118 | /                 try:
+119 | |                     await self._worker_task
+120 | |                 except asyncio.CancelledError:
+121 | |                     pass
+    | |________________________^
+122 |               self._worker_task = None
+123 |           logger.info("western subscription service stopped")
+    |
+help: Replace `try`-`except`-`pass` with `with contextlib.suppress(asyncio.CancelledError): ...`
+    |
+11  | from ..enums import SiteName
+12  + import contextlib
+13  |
+--------------------------------------------------------------------------------
+118 |                 self._worker_task.cancel()
+    -                 try:
+119 +                 with contextlib.suppress(asyncio.CancelledError):
+120 |                     await self._worker_task
+    -                 except asyncio.CancelledError:
+    -                     pass
+121 |             self._worker_task = None
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+SIM105 Use `contextlib.suppress(TimeoutError)` instead of `try`-`except`-`pass`
+   --> src\amane\scheduler\western_subscriptions.py:185:13
+    |
+183 |               except Exception:
+184 |                   logger.exception("western subscription scheduler tick failed")
+185 | /             try:
+186 | |                 await asyncio.wait_for(self._stop_signal.wait(), timeout=_QUEUE_CHECK_INTERVAL)
+187 | |             except TimeoutError:
+188 | |                 pass
+    | |____________________^
+189 |
+190 |       async def _schedule_due_tasks(self) -> None:
+    |
+help: Replace `try`-`except`-`pass` with `with contextlib.suppress(TimeoutError): ...`
+    |
+11  | from ..enums import SiteName
+12  + import contextlib
+13  |
+--------------------------------------------------------------------------------
+185 |                 logger.exception("western subscription scheduler tick failed")
+    -             try:
+186 +             with contextlib.suppress(TimeoutError):
+187 |                 await asyncio.wait_for(self._stop_signal.wait(), timeout=_QUEUE_CHECK_INTERVAL)
+    -             except TimeoutError:
+    -                 pass
+188 |
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+RET501 [*] Do not explicitly `return None` in function if it is the only possible return value
+   --> tests\api\test_metadata.py:103:17
+    |
+101 |                 assert use_cache is False
+102 |                 assert force_llm is True
+103 |                 return None
+    |                 ^^^^^^^^^^^
+104 |
+105 |         monkeypatch.setattr("amane.api.routes.metadata.build_translator", lambda **kwargs: FailedTranslator())
+    |
+help: Remove explicit `return None`
+    |
+102 |                 assert force_llm is True
+    -                 return None
+103 +                 return
+104 |
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests\api\test_saved_queries.py:3:1
+   |
+ 1 |   """saved-queries API 表测试."""
+ 2 |
+ 3 | / from __future__ import annotations
+ 4 | |
+ 5 | | import pytest
+ 6 | | from fastapi import FastAPI
+ 7 | | from httpx2 import AsyncClient
+ 8 | |
+ 9 | | from amane.saved_queries import SavedQueryService
+10 | | from amane.db.models import SavedQueryEntity
+11 | | from amane.db.repository import Repository
+   | |__________________________________________^
+help: Organize imports
+   |
+8  |
+   - from amane.saved_queries import SavedQueryService
+9  | from amane.db.models import SavedQueryEntity
+10 | from amane.db.repository import Repository
+11 + from amane.saved_queries import SavedQueryService
+12 |
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests\api\test_uncollected_aventertainments.py:1:1
+   |
+ 1 | / from __future__ import annotations
+ 2 | |
+ 3 | | from types import SimpleNamespace
+ 4 | | from urllib.parse import parse_qs, urlparse
+ 5 | |
+ 6 | | import pytest
+ 7 | |
+ 8 | | from amane.api.routes.uncollected_aventertainments import (
+ 9 | |     _actors_from_product_title,
+10 | |     _total_pages,
+11 | |     _product_cards,
+12 | | )
+   | |_^
+13 |
+14 |   def test_product_card_extracts_number_actors_and_original_poster_url() -> None:
+   |
+help: Organize imports
+   |
+9  |     _actors_from_product_title,
+10 +     _product_cards,
+11 |     _total_pages,
+   -     _product_cards,
+12 | )
+13 |
+14 +
+15 | def test_product_card_extracts_number_actors_and_original_poster_url() -> None:
+   |
+
+B009 [*] Do not call `getattr` with a constant attribute value. It is not any safer than normal property access.
+  --> tests\crawlers\test_streaming_actor_identity.py:81:14
+   |
+79 |     assert heyzo is not None
+80 |     assert dmm is not None
+81 |     shared = getattr(tenmusume, "_actor_identity_mappings")
+   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+82 |     assert shared is not None
+83 |     assert shared is getattr(pondo, "_actor_identity_mappings") is getattr(pacopacomama, "_actor_identity_mappings")
+   |
+help: Replace `getattr` with attribute access
+   |
+80 |     assert dmm is not None
+   -     shared = getattr(tenmusume, "_actor_identity_mappings")
+81 +     shared = tenmusume._actor_identity_mappings
+82 |     assert shared is not None
+   |
+
+B009 [*] Do not call `getattr` with a constant attribute value. It is not any safer than normal property access.
+  --> tests\crawlers\test_streaming_actor_identity.py:83:22
+   |
+81 |     shared = getattr(tenmusume, "_actor_identity_mappings")
+82 |     assert shared is not None
+83 |     assert shared is getattr(pondo, "_actor_identity_mappings") is getattr(pacopacomama, "_actor_identity_mappings")
+   |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+84 |     assert shared.file.name == "streaming_uncollected_mappings.json"
+85 |     isolated = getattr(caribbeancom, "_actor_identity_mappings")
+   |
+help: Replace `getattr` with attribute access
+   |
+82 |     assert shared is not None
+   -     assert shared is getattr(pondo, "_actor_identity_mappings") is getattr(pacopacomama, "_actor_identity_mappings")
+83 +     assert shared is pondo._actor_identity_mappings is getattr(pacopacomama, "_actor_identity_mappings")
+84 |     assert shared.file.name == "streaming_uncollected_mappings.json"
+   |
+
+B009 [*] Do not call `getattr` with a constant attribute value. It is not any safer than normal property access.
+  --> tests\crawlers\test_streaming_actor_identity.py:83:68
+   |
+81 |     shared = getattr(tenmusume, "_actor_identity_mappings")
+82 |     assert shared is not None
+83 |     assert shared is getattr(pondo, "_actor_identity_mappings") is getattr(pacopacomama, "_actor_identity_mappings")
+   |                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+84 |     assert shared.file.name == "streaming_uncollected_mappings.json"
+85 |     isolated = getattr(caribbeancom, "_actor_identity_mappings")
+   |
+help: Replace `getattr` with attribute access
+   |
+82 |     assert shared is not None
+   -     assert shared is getattr(pondo, "_actor_identity_mappings") is getattr(pacopacomama, "_actor_identity_mappings")
+83 +     assert shared is getattr(pondo, "_actor_identity_mappings") is pacopacomama._actor_identity_mappings
+84 |     assert shared.file.name == "streaming_uncollected_mappings.json"
+   |
+
+B009 [*] Do not call `getattr` with a constant attribute value. It is not any safer than normal property access.
+  --> tests\crawlers\test_streaming_actor_identity.py:85:16
+   |
+83 |     assert shared is getattr(pondo, "_actor_identity_mappings") is getattr(pacopacomama, "_actor_identity_mappings")
+84 |     assert shared.file.name == "streaming_uncollected_mappings.json"
+85 |     isolated = getattr(caribbeancom, "_actor_identity_mappings")
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+86 |     assert isolated is not shared
+87 |     assert isolated.file.name == "caribbeancom_actor_mappings.json"
+   |
+help: Replace `getattr` with attribute access
+   |
+84 |     assert shared.file.name == "streaming_uncollected_mappings.json"
+   -     isolated = getattr(caribbeancom, "_actor_identity_mappings")
+85 +     isolated = caribbeancom._actor_identity_mappings
+86 |     assert isolated is not shared
+   |
+
+B009 [*] Do not call `getattr` with a constant attribute value. It is not any safer than normal property access.
+  --> tests\crawlers\test_streaming_actor_identity.py:88:19
+   |
+86 |     assert isolated is not shared
+87 |     assert isolated.file.name == "caribbeancom_actor_mappings.json"
+88 |     heyzo_store = getattr(heyzo, "_actor_identity_mappings")
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+89 |     assert heyzo_store is not None
+90 |     assert heyzo_store is not isolated
+   |
+help: Replace `getattr` with attribute access
+   |
+87 |     assert isolated.file.name == "caribbeancom_actor_mappings.json"
+   -     heyzo_store = getattr(heyzo, "_actor_identity_mappings")
+88 +     heyzo_store = heyzo._actor_identity_mappings
+89 |     assert heyzo_store is not None
+   |
+
+B009 [*] Do not call `getattr` with a constant attribute value. It is not any safer than normal property access.
+  --> tests\crawlers\test_streaming_actor_identity.py:93:17
+   |
+91 |     assert heyzo_store is not shared
+92 |     assert heyzo_store.file.name == "heyzo_actor_mappings.json"
+93 |     dmm_store = getattr(dmm, "_uncollected_mappings")
+   |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+94 |     assert dmm_store.file.name == "dmm_uncollected_mappings.json"
+95 |     assert dmm_store.file not in {shared.file, isolated.file, heyzo_store.file}
+   |
+help: Replace `getattr` with attribute access
+   |
+92 |     assert heyzo_store.file.name == "heyzo_actor_mappings.json"
+   -     dmm_store = getattr(dmm, "_uncollected_mappings")
+93 +     dmm_store = dmm._uncollected_mappings
+94 |     assert dmm_store.file.name == "dmm_uncollected_mappings.json"
+   |
+
+F401 [*] `amane.mappings.dmm_identity_store.IdentityMappingStore` imported but unused
+ --> tests\test_streaming_identity_store.py:5:47
+  |
+3 | import json
+4 |
+5 | from amane.mappings.dmm_identity_store import IdentityMappingStore
+  |                                               ^^^^^^^^^^^^^^^^^^^^
+6 | from amane.mappings.streaming_identity_store import StreamingIdentityMappingStore
+  |
+help: Remove unused import: `amane.mappings.dmm_identity_store.IdentityMappingStore`
+  |
+4 |
+  - from amane.mappings.dmm_identity_store import IdentityMappingStore
+5 | from amane.mappings.streaming_identity_store import StreamingIdentityMappingStore
+  |
+
+Found 93 errors.
+[*] 40 fixable with `--fix` (31 unsafe fixes available with `--fix --unsafe-fixes`).
+error: recipe `lint` failed on line 53 with exit code 1
+PS E:\src\amane-remote-check>
