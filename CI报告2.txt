@@ -1,0 +1,1764 @@
+PS E:\src\amane-remote-check> just lint
+uv run ruff check src/amane tests scripts
+All checks passed!
+uv run ruff format --check src/amane tests scripts
+unformatted: File would be reformatted
+  --> src\amane\api\models\saved_queries.py:76:27
+   |
+75 | class SavedQueryBatchResponse(BaseModel):
+   -     affected: int = Field(
+   -         description="实际删除的查询预设数量"
+   -     )
+76 +     affected: int = Field(description="实际删除的查询预设数量")
+77 |     missing: int = Field(description="不存在的 id 数量")
+   |
+
+unformatted: File would be reformatted
+   --> src\amane\api\routes\theporndb_scenes.py:211:39
+    |
+210 |
+    - async def _resolve_exact_site_details(
+    -     client: AsyncClient, token: str, name: str
+    - ) -> tuple[int, str, str] | None:
+211 + async def _resolve_exact_site_details(client: AsyncClient, token: str, name: str) -> tuple[int, str, str] | None:
+212 |     """解析制作商数字 ID、URL slug 与官方名称, 用于重建 REST /scenes 查询."""
+--------------------------------------------------------------------------------
+563 |         0,
+    -         matched
+    -         - already_collected
+    -         - (written if req.build_mode == "full" else already_listed + added),
+564 +         matched - already_collected - (written if req.build_mode == "full" else already_listed + added),
+565 |     )
+    |
+
+unformatted: File would be reformatted
+   --> src\amane\api\routes\uncollected_aventertainments.py:102:24
+    |
+101 |     results: dict[str, dict[str, Any]] = {}
+    -     cards = html.xpath(
+    -         '//*[contains(concat(" ", normalize-space(@class), " "), " single-slider-product ")]'
+    -     )
+102 +     cards = html.xpath('//*[contains(concat(" ", normalize-space(@class), " "), " single-slider-product ")]')
+103 |     for card in cards:
+--------------------------------------------------------------------------------
+205 |     for source_number, scene in results.items():
+    -         number = map_uncollected_number(
+    -             source_number,
+    -             runtime.config.hot.scraping.uncollected_number_mapping_rules,
+    -         ).strip().upper()
+206 +         number = (
+207 +             map_uncollected_number(
+208 +                 source_number,
+209 +                 runtime.config.hot.scraping.uncollected_number_mapping_rules,
+210 +             )
+211 +             .strip()
+212 +             .upper()
+213 +         )
+214 |         if not number:
+--------------------------------------------------------------------------------
+219 |             continue
+    -         current["performers"] = list(
+    -             dict.fromkeys([*current.get("performers", []), *scene.get("performers", [])])
+    -         )
+220 +         current["performers"] = list(dict.fromkeys([*current.get("performers", []), *scene.get("performers", [])]))
+221 |         if not current.get("poster_url") and scene.get("poster_url"):
+--------------------------------------------------------------------------------
+404 |     collected_numbers = await repo.list_collected_aventertainments_numbers(list(results))
+    -     existing_paths = {
+    -         item.number.upper(): item.poster_path
+    -         for item in (
+    -             await repo.list_uncollected_aventertainments_scenes(
+    -                 offset=0,
+    -                 limit=max(1, len(existing_numbers)),
+    -             )
+    -         )[0]
+    -     } if existing_numbers else {}
+405 +     existing_paths = (
+406 +         {
+407 +             item.number.upper(): item.poster_path
+408 +             for item in (
+409 +                 await repo.list_uncollected_aventertainments_scenes(
+410 +                     offset=0,
+411 +                     limit=max(1, len(existing_numbers)),
+412 +                 )
+413 +             )[0]
+414 +         }
+415 +         if existing_numbers
+416 +         else {}
+417 +     )
+418 |     downloadable = {
+--------------------------------------------------------------------------------
+437 |     ]
+    -     added, updated, already_listed, already_collected, replaced_paths = (
+    -         await repo.add_uncollected_aventertainments_scenes(
+    -             saved,
+    -             full_update=req.build_mode == "full",
+    -         )
+438 +     (
+439 +         added,
+440 +         updated,
+441 +         already_listed,
+442 +         already_collected,
+443 +         replaced_paths,
+444 +     ) = await repo.add_uncollected_aventertainments_scenes(
+445 +         saved,
+446 +         full_update=req.build_mode == "full",
+447 |     )
+--------------------------------------------------------------------------------
+455 |         0,
+    -         matched
+    -         - already_collected
+    -         - (written if req.build_mode == "full" else already_listed + added),
+456 +         matched - already_collected - (written if req.build_mode == "full" else already_listed + added),
+457 |     )
+    |
+
+unformatted: File would be reformatted
+   --> src\amane\api\routes\uncollected_dmm_scenes.py:199:67
+    |
+198 |             normalized_actresses = [
+    -                 {"id": actor.get("id"), "name": actor.get("name")}
+    -                 for actor in actresses
+    -                 if isinstance(actor, dict)
+199 +                 {"id": actor.get("id"), "name": actor.get("name")} for actor in actresses if isinstance(actor, dict)
+200 |             ]
+--------------------------------------------------------------------------------
+261 |         if actress_id is None:
+    -             raise HTTPException(422, detail=f"演员尚未建立 DMM ID 映射：{performer}；请先通过 DMM 正常刮削或 TAG  检索建立映射")
+262 +             raise HTTPException(
+263 +                 422, detail=f"演员尚未建立 DMM ID 映射：{performer}；请先通过 DMM 正常刮削或 TAG 检索建立映射"
+264 +             )
+265 |
+--------------------------------------------------------------------------------
+289 |     for group in mapped_groups:
+    -         term_results = [
+    -             await _fetch_dmm_pages(runtime, store, actress_id=actress_id, genre_ids=ids)
+    -             for ids in group
+    -         ]
+290 +         term_results = [await _fetch_dmm_pages(runtime, store, actress_id=actress_id, genre_ids=ids) for ids in group]
+291 |         if not term_results:
+--------------------------------------------------------------------------------
+384 |                             if (profile := local_actor_by_name.get(name)) is not None
+    -                             and profile[1] in {
+385 +                             and profile[1]
+386 +                             in {
+387 |                                 ActorGender.FEMALE,
+--------------------------------------------------------------------------------
+397 |                 poster_url=(
+    -                     "/api/uncollected-dmm-scenes/images/" + Path(item.poster_path).name
+    -                     if item.poster_path
+    -                     else None
+398 +                     "/api/uncollected-dmm-scenes/images/" + Path(item.poster_path).name if item.poster_path else None
+399 |                 ),
+--------------------------------------------------------------------------------
+434 |     return {"deleted": True}
+    -
+435 |
+--------------------------------------------------------------------------------
+526 | @router.get("/mapping-admin/{kind}", include_in_schema=False)
+    - async def list_dmm_identity_mappings(kind: Literal["actors", "tags"], runtime: RuntimeDep, search: str = "", limit: int = 30, offset: int = 0):
+527 + async def list_dmm_identity_mappings(
+528 +     kind: Literal["actors", "tags"], runtime: RuntimeDep, search: str = "", limit: int = 30, offset: int = 0
+529 + ):
+530 |     try:
+--------------------------------------------------------------------------------
+536 | @router.put("/mapping-admin/{kind}", include_in_schema=False)
+    - async def save_dmm_identity_mapping(kind: Literal["actors", "tags"], req: DmmIdentityMappingRequest, runtime: RuntimeDep):
+537 + async def save_dmm_identity_mapping(
+538 +     kind: Literal["actors", "tags"], req: DmmIdentityMappingRequest, runtime: RuntimeDep
+539 + ):
+540 |     try:
+    -         return _identity_store(runtime).save(kind, req.name, [req.id] if kind == "actors" else req.ids, req.original_name)
+541 +         return _identity_store(runtime).save(
+542 +             kind, req.name, [req.id] if kind == "actors" else req.ids, req.original_name
+543 +         )
+544 |     except ValueError as exc:
+--------------------------------------------------------------------------------
+565 | @router.put("/mapping-admin/{kind}/conflicts", include_in_schema=False)
+    - async def update_dmm_identity_conflict(kind: Literal["actors", "tags"], req: DmmIdentityConflictRequest, runtime: RuntimeDep):
+566 + async def update_dmm_identity_conflict(
+567 +     kind: Literal["actors", "tags"], req: DmmIdentityConflictRequest, runtime: RuntimeDep
+568 + ):
+569 |     try:
+--------------------------------------------------------------------------------
+575 | @router.post("/mapping-admin/{kind}/conflicts/save", include_in_schema=False)
+    - async def save_dmm_identity_conflict(kind: Literal["actors", "tags"], req: DmmIdentityConflictRequest, runtime: RuntimeDep):
+576 + async def save_dmm_identity_conflict(
+577 +     kind: Literal["actors", "tags"], req: DmmIdentityConflictRequest, runtime: RuntimeDep
+578 + ):
+579 |     if req.entry is None:
+--------------------------------------------------------------------------------
+651 |     collected_numbers = await repo.list_collected_dmm_numbers(list(results))
+    -     existing_paths = {
+    -         item.number.upper(): item.poster_path
+    -         for item in (
+    -             await repo.list_uncollected_dmm_scenes(
+    -                 offset=0,
+    -                 limit=max(1, len(existing_numbers)),
+    -             )
+    -         )[0]
+    -     } if existing_numbers else {}
+652 +     existing_paths = (
+653 +         {
+654 +             item.number.upper(): item.poster_path
+655 +             for item in (
+656 +                 await repo.list_uncollected_dmm_scenes(
+657 +                     offset=0,
+658 +                     limit=max(1, len(existing_numbers)),
+659 +                 )
+660 +             )[0]
+661 +         }
+662 +         if existing_numbers
+663 +         else {}
+664 +     )
+665 |     downloadable = {
+666 |         number: scene
+667 |         for number, scene in results.items()
+668 |         if number not in collected_numbers
+    -         and (
+    -             req.build_mode == "full"
+    -             or number not in existing_numbers
+    -             or not existing_paths.get(number)
+    -         )
+669 +         and (req.build_mode == "full" or number not in existing_numbers or not existing_paths.get(number))
+670 |     }
+--------------------------------------------------------------------------------
+696 |         0,
+    -         matched
+    -         - already_collected
+    -         - (written if req.build_mode == "full" else already_listed + added),
+697 +         matched - already_collected - (written if req.build_mode == "full" else already_listed + added),
+698 |     )
+    |
+
+unformatted: File would be reformatted
+    --> src\amane\api\routes\uncollected_streaming.py:124:56
+     |
+123  |     try:
+     -         return _mapping_store(runtime).update_conflict(
+     -             kind, req.group_id, req.side, req.entry
+     -         )
+124  +         return _mapping_store(runtime).update_conflict(kind, req.group_id, req.side, req.entry)
+125  |     except ValueError as exc:
+--------------------------------------------------------------------------------
+137  |     try:
+     -         return _mapping_store(runtime).save_conflict(
+     -             kind, req.group_id, req.side, req.entry
+     -         )
+138  +         return _mapping_store(runtime).save_conflict(kind, req.group_id, req.side, req.entry)
+139  |     except ValueError as exc:
+--------------------------------------------------------------------------------
+188  |
+     -
+189  | @router.get("/heyzo-mapping-admin/{kind}", include_in_schema=False)
+--------------------------------------------------------------------------------
+379  |                 for key in (
+     -                     "Name", "NameJa", "NameEn", "name",
+     -                     "URL", "Url", "url", "File", "file", "Src", "src",
+380  +                     "Name",
+381  +                     "NameJa",
+382  +                     "NameEn",
+383  +                     "name",
+384  +                     "URL",
+385  +                     "Url",
+386  +                     "url",
+387  +                     "File",
+388  +                     "file",
+389  +                     "Src",
+390  +                     "src",
+391  |                 )
+--------------------------------------------------------------------------------
+406  |                         for key in (
+     -                             "Name", "NameJa", "NameEn", "name",
+     -                             "URL", "Url", "url", "File", "file", "Src", "src",
+407  +                             "Name",
+408  +                             "NameJa",
+409  +                             "NameEn",
+410  +                             "name",
+411  +                             "URL",
+412  +                             "Url",
+413  +                             "url",
+414  +                             "File",
+415  +                             "file",
+416  +                             "Src",
+417  +                             "src",
+418  |                         )
+--------------------------------------------------------------------------------
+450  | def _row_performers(row: dict[str, Any]) -> list[str]:
+     -     values = (
+     -         _strings(row.get("ActressesJa"))
+     -         or _strings(row.get("ActressesEn"))
+     -         or _strings(row.get("Actor"))
+     -     )
+451  +     values = _strings(row.get("ActressesJa")) or _strings(row.get("ActressesEn")) or _strings(row.get("Actor"))
+452  |     if not values:
+--------------------------------------------------------------------------------
+478  |     raw_rows = payload.get("Rows")
+     -     rows = (
+     -         [item for item in raw_rows if isinstance(item, dict)]
+     -         if isinstance(raw_rows, list)
+     -         else []
+     -     )
+479  +     rows = [item for item in raw_rows if isinstance(item, dict)] if isinstance(raw_rows, list) else []
+480  |     total = payload.get("TotalRows")
+--------------------------------------------------------------------------------
+515  |                 status = int(status) if status is not None else None
+     -             except (TypeError, ValueError):
+516  +             except TypeError, ValueError:
+517  |                 status = None
+--------------------------------------------------------------------------------
+524  |             response_status = int(response_status) if response_status is not None else None
+     -         except (TypeError, ValueError):
+525  +         except TypeError, ValueError:
+526  |             response_status = None
+--------------------------------------------------------------------------------
+547  |                 page_payload = nested
+     -         split_size = (
+     -             page_payload.get("SplitSize")
+     -             if isinstance(page_payload, dict)
+     -             else None
+     -         )
+548  +         split_size = page_payload.get("SplitSize") if isinstance(page_payload, dict) else None
+549  |         if isinstance(split_size, str) and split_size.isdecimal():
+--------------------------------------------------------------------------------
+559  |                 break
+     -         elif (split_size is not None and len(rows) < split_size) or (
+     -             split_size is None and len(rows) < page_size
+     -         ):
+560  +         elif (split_size is not None and len(rows) < split_size) or (split_size is None and len(rows) < page_size):
+561  |             break
+--------------------------------------------------------------------------------
+609  |         offset += len(rows)
+     -         if (
+     -             (total is not None and offset >= total)
+     -             or len(rows) < _STREAMING_PAGE_SIZE
+     -             or offset > 200_000
+     -         ):
+610  +         if (total is not None and offset >= total) or len(rows) < _STREAMING_PAGE_SIZE or offset > 200_000:
+611  |             break
+--------------------------------------------------------------------------------
+653  |             identities = [*current["actor_identities"], *_actor_identity_rows(row)]
+     -             current["actor_identities"] = list(
+     -                 {(item["id"], item["name"]): item for item in identities}.values()
+     -             )
+654  +             current["actor_identities"] = list({(item["id"], item["name"]): item for item in identities}.values())
+655  |             if not current["poster_url"] and poster:
+--------------------------------------------------------------------------------
+682  |             tagged_rows = await _fetch_tag_rows(runtime, source, identifier)
+     -             actor_identities = [
+     -                 identity
+     -                 for row in tagged_rows
+     -                 for identity in _actor_identity_rows(row)
+     -             ]
+683  +             actor_identities = [identity for row in tagged_rows for identity in _actor_identity_rows(row)]
+684  |             store.remember_actors(actor_identities)
+685  |             store.remember_tags([tag], identifier)
+686  |             rows.extend(tagged_rows)
+687  |     if performer:
+     -         actor_identities = [
+     -             identity
+     -             for row in rows
+     -             for identity in _actor_identity_rows(row)
+     -         ]
+688  +         actor_identities = [identity for row in rows for identity in _actor_identity_rows(row)]
+689  |         store.remember_actors(actor_identities)
+690  |     return _normalize_streaming_rows(source, rows)
+691  |
+692  |
+     -
+693  | def _parse_caribbeancom_cards(html: str) -> list[dict[str, Any]]:
+694  |     """Parse Caribbeancom entries only; discard cards from other channels."""
+695  |     rows: dict[str, dict[str, Any]] = {}
+     -     blocks = re.findall(r'<div\s+class=["\']entry["\'][^>]*>(.*?)(?:<!--\s*/\.entry\s*-->)', html, re.IGNORECASE | re.DOTALL)
+696  +     blocks = re.findall(
+697  +         r'<div\s+class=["\']entry["\'][^>]*>(.*?)(?:<!--\s*/\.entry\s*-->)', html, re.IGNORECASE | re.DOTALL
+698  +     )
+699  |     for block in blocks:
+--------------------------------------------------------------------------------
+709  |             unescape(re.sub(r"<[^>]+>", "", value)).strip()
+     -             for value in re.findall(r'<a[^>]*itemprop=["\']actor["\'][^>]*>\s*<span[^>]*itemprop=["\']name["\'][^>]*>(.*?)</span>', block, re.IGNORECASE | re.DOTALL)
+710  +             for value in re.findall(
+711  +                 r'<a[^>]*itemprop=["\']actor["\'][^>]*>\s*<span[^>]*itemprop=["\']name["\'][^>]*>(.*?)</span>',
+712  +                 block,
+713  +                 re.IGNORECASE | re.DOTALL,
+714  +             )
+715  |         ]
+     -         rows.setdefault(number, {
+     -             "MovieID": number,
+     -             "Release": date.group(1) if date else "",
+     -             "ActressesJa": list(dict.fromkeys(name for name in actors if name)),
+     -             "Poster": f"https://www.caribbeancom.com/moviepages/{number}/images/l_l.jpg",
+     -         })
+716  +         rows.setdefault(
+717  +             number,
+718  +             {
+719  +                 "MovieID": number,
+720  +                 "Release": date.group(1) if date else "",
+721  +                 "ActressesJa": list(dict.fromkeys(name for name in actors if name)),
+722  +                 "Poster": f"https://www.caribbeancom.com/moviepages/{number}/images/l_l.jpg",
+723  +             },
+724  +         )
+725  |     return list(rows.values())
+--------------------------------------------------------------------------------
+780  |             detail=(
+     -                 "Caribbeancom 首页面作品数量异常："
+     -                 f"预期 {expected_first_count} 条，实际解析到 {first_entry_count} 条"
+781  +                 f"Caribbeancom 首页面作品数量异常：预期 {expected_first_count} 条，实际解析到 {first_entry_count} 条"
+782  |             ),
+--------------------------------------------------------------------------------
+795  |                 detail=(
+     -                     f"Caribbeancom 第 {page} 页作品数量异常："
+     -                     f"预期 {expected_count} 条，实际解析到 {entry_count} 条"
+796  +                     f"Caribbeancom 第 {page} 页作品数量异常：预期 {expected_count} 条，实际解析到 {entry_count}  条"
+797  |                 ),
+--------------------------------------------------------------------------------
+810  |         seen.add(number)
+     -         result.append({
+     -             "source": "caribbeancom",
+     -             "number": number,
+     -             "delivery_date": _normalize_delivery_date(row.get("Release")),
+     -             "performers": _strings(row.get("ActressesJa")),
+     -             "poster_url": row.get("Poster") if isinstance(row.get("Poster"), str) else None,
+     -         })
+811  +         result.append(
+812  +             {
+813  +                 "source": "caribbeancom",
+814  +                 "number": number,
+815  +                 "delivery_date": _normalize_delivery_date(row.get("Release")),
+816  +                 "performers": _strings(row.get("ActressesJa")),
+817  +                 "poster_url": row.get("Poster") if isinstance(row.get("Poster"), str) else None,
+818  +             }
+819  +         )
+820  |     return result
+--------------------------------------------------------------------------------
+840  |     return _normalize_caribbeancom_rows(rows)
+     -
+841  |
+--------------------------------------------------------------------------------
+904  |     actors = movie.get("actors")
+     -     performers = list(dict.fromkeys(
+     -         actor["actor_name"].strip()
+     -         for actor in actors
+     -         if isinstance(actor, dict) and isinstance(actor.get("actor_name"), str) and actor["actor_name"].strip()
+     -     )) if isinstance(actors, list) else []
+905  +     performers = (
+906  +         list(
+907  +             dict.fromkeys(
+908  +                 actor["actor_name"].strip()
+909  +                 for actor in actors
+910  +                 if isinstance(actor, dict) and isinstance(actor.get("actor_name"), str) and actor["actor_name"].strip()
+911  +             )
+912  +         )
+913  +         if isinstance(actors, list)
+914  +         else []
+915  +     )
+916  |     delivery_date = _normalize_delivery_date(movie.get("monthly_start_date"))
+--------------------------------------------------------------------------------
+1076 |         performers = [
+     -             StreamingPerformerResponse(name=name, gender="unknown", actor_id=None)
+     -             for name in item.performers or []
+1077 +             StreamingPerformerResponse(name=name, gender="unknown", actor_id=None) for name in item.performers or []
+1078 |         ]
+--------------------------------------------------------------------------------
+1086 |                 poster_url=(
+     -                     "/api/uncollected-streaming/images/"
+     -                     + item.source
+     -                     + "/"
+     -                     + Path(item.poster_path).name
+1087 +                     "/api/uncollected-streaming/images/" + item.source + "/" + Path(item.poster_path).name
+1088 |                     if item.poster_path
+--------------------------------------------------------------------------------
+1117 |         results_by_source = await asyncio.gather(
+     -             *(_search_streaming_source(runtime, source, performer, tag) for source in ("10musume", "1pondo", "pacopacomama"))
+1118 +             *(
+1119 +                 _search_streaming_source(runtime, source, performer, tag)
+1120 +                 for source in ("10musume", "1pondo", "pacopacomama")
+1121 +             )
+1122 |         )
+--------------------------------------------------------------------------------
+1161 |         0,
+     -         matched
+     -         - already_collected
+     -         - (written if req.build_mode == "full" else already_listed + added),
+1162 +         matched - already_collected - (written if req.build_mode == "full" else already_listed + added),
+1163 |     )
+--------------------------------------------------------------------------------
+1185 |     return {"deleted": deleted}
+     -
+1186 |
+--------------------------------------------------------------------------------
+1203 |         raise HTTPException(404, detail="海报不存在")
+     -     path = (
+     -         runtime.config.cold.data_dir
+     -         / "uncollected-scenes"
+     -         / "streaming"
+     -         / source
+     -         / "posters"
+     -         / filename
+     -     )
+1204 +     path = runtime.config.cold.data_dir / "uncollected-scenes" / "streaming" / source / "posters" / filename
+1205 |     if not path.is_file():
+     |
+
+unformatted: File would be reformatted
+   --> src\amane\api\routes\western_subscriptions.py:205:48
+    |
+204 |     rows = await repo.list_western_subscription_tasks()
+    -     return WesternSubscriptionTaskListResponse(
+    -         items=[_task_response(task, total, runtime) for task, total in rows]
+    -     )
+205 +     return WesternSubscriptionTaskListResponse(items=[_task_response(task, total, runtime) for task, total in rows])
+206 |
+--------------------------------------------------------------------------------
+288 | @router.delete("/tasks/{task_id}", include_in_schema=False)
+    - async def delete_western_subscription_task(
+    -     task_id: str, repo: RepoDep, runtime: RuntimeDep
+    - ) -> dict[str, bool]:
+289 + async def delete_western_subscription_task(task_id: str, repo: RepoDep, runtime: RuntimeDep) -> dict[str, bool]:
+290 |     # 仅删除任务配置, 不级联删除订阅作品名单.
+    |
+
+unformatted: File would be reformatted
+   --> src\amane\app\bootstrap.py:306:1
+    |
+305 |
+    -
+306 |     if runtime.western_subscription_service is not None:
+    |
+
+unformatted: File would be reformatted
+   --> src\amane\app\runtime.py:397:1
+    |
+396 |
+    -
+397 |         previous_playback = self.playback_factory
+    |
+
+unformatted: File would be reformatted
+   --> src\amane\crawlers\sites\caribbeancom.py:248:42
+    |
+247 |                 for item in actor_identities
+    -                 if isinstance(item, dict)
+    -                 and isinstance(item.get("name"), str)
+    -                 and isinstance(item.get("id"), str)
+248 +                 if isinstance(item, dict) and isinstance(item.get("name"), str) and isinstance(item.get("id"), str)
+249 |             ]
+    |
+
+unformatted: File would be reformatted
+   --> src\amane\crawlers\sites\heyzo.py:112:18
+    |
+111 |     digits = str(int(movie_id.group("movie_id"))) if movie_id else None
+    -     poster_url = (
+    -         f"{_BASE_URL}/contents/3000/{digits}/images/player_thumbnail.jpg"
+    -         if digits is not None
+    -         else None
+    -     )
+112 +     poster_url = f"{_BASE_URL}/contents/3000/{digits}/images/player_thumbnail.jpg" if digits is not None else None
+113 |
+    |
+
+unformatted: File would be reformatted
+  --> src\amane\db\migrations\versions\f17a6c2d9e40_streaming_number_global_unique.py:23:12
+   |
+22 |     connection = op.get_bind()
+   -     rows = connection.execute(
+   -         sa.text(
+   -             "SELECT id, number, delivery_date, performers, poster_path "
+   -             "FROM uncollected_streaming_scenes "
+   -             "ORDER BY CASE WHEN poster_path IS NULL OR poster_path = '' THEN 1 ELSE 0 END, id"
+23 +     rows = (
+24 +         connection.execute(
+25 +             sa.text(
+26 +                 "SELECT id, number, delivery_date, performers, poster_path "
+27 +                 "FROM uncollected_streaming_scenes "
+28 +                 "ORDER BY CASE WHEN poster_path IS NULL OR poster_path = '' THEN 1 ELSE 0 END, id"
+29 +             )
+30 |         )
+   -     ).mappings().all()
+31 +         .mappings()
+32 +         .all()
+33 +     )
+34 |
+--------------------------------------------------------------------------------
+47 |                 values = json.loads(raw) if isinstance(raw, str) else raw
+   -             except (TypeError, ValueError):
+48 +             except TypeError, ValueError:
+49 |                 values = []
+--------------------------------------------------------------------------------
+60 |             ),
+   -             {"performers": json.dumps(performers, ensure_ascii=False), "delivery_date": delivery_date, "id": keeper["id"]},
+61 +             {
+62 +                 "performers": json.dumps(performers, ensure_ascii=False),
+63 +                 "delivery_date": delivery_date,
+64 +                 "id": keeper["id"],
+65 +             },
+66 |         )
+   |
+
+unformatted: File would be reformatted
+   --> src\amane\db\models.py:284:23
+    |
+283 |     __tablename__ = "uncollected_scene_actor_builds"  # type: ignore[assignment]
+    -     __table_args__ = (
+    -         UniqueConstraint("mode", "actor_name", name="uq_uncollected_scene_actor_builds_mode_actor"),
+    -     )
+284 +     __table_args__ = (UniqueConstraint("mode", "actor_name", name="uq_uncollected_scene_actor_builds_mode_actor"),)
+285 |
+    |
+
+unformatted: File would be reformatted
+   --> src\amane\db\repos\uncollected_aventertainments_scenes.py:49:21
+    |
+48  |             conditions.append(
+    -                 or_(
+    -                     *(
+    -                         col(UncollectedAventertainmentsScene.number).ilike(prefix + "-%")
+    -                         for prefix in number_prefixes
+    -                     )
+    -                 )
+49  +                 or_(*(col(UncollectedAventertainmentsScene.number).ilike(prefix + "-%") for prefix in number_prefixes))
+50  |             )
+--------------------------------------------------------------------------------
+61  |                 matched = [
+    -                     item
+    -                     for item in candidates
+    -                     if any(_matches_ave_performer(item, name) for name in performers)
+62  +                     item for item in candidates if any(_matches_ave_performer(item, name) for name in performers)
+63  |                 ]
+--------------------------------------------------------------------------------
+191 |             await acquire_write_lock(session)
+    -             formal_numbers = (await session.exec(select(Metadata.number).where(col(Metadata.content_type) != ContentType.WESTERN))).all()
+192 +             formal_numbers = (
+193 +                 await session.exec(select(Metadata.number).where(col(Metadata.content_type) != ContentType.WESTERN))
+194 +             ).all()
+195 |             collected = {_normalize_ave_number(str(value)) for value in formal_numbers if value}
+196 |             if not collected:
+197 |                 return 0, []
+    -             items = list((await session.exec(
+    -                 select(UncollectedAventertainmentsScene).where(
+    -                     func.upper(col(UncollectedAventertainmentsScene.number)).in_(collected)
+    -                 )
+    -             )).all())
+198 +             items = list(
+199 +                 (
+200 +                     await session.exec(
+201 +                         select(UncollectedAventertainmentsScene).where(
+202 +                             func.upper(col(UncollectedAventertainmentsScene.number)).in_(collected)
+203 +                         )
+204 +                     )
+205 +                 ).all()
+206 +             )
+207 |             paths = [item.poster_path for item in items if item.poster_path]
+    |
+
+unformatted: File would be reformatted
+   --> src\amane\db\repos\uncollected_dmm_scenes.py:67:21
+    |
+66  |             conditions.append(
+    -                 or_(
+    -                     *(
+    -                         col(UncollectedDmmScene.number).ilike(prefix + "-%")
+    -                         for prefix in number_prefixes
+    -                     )
+    -                 )
+67  +                 or_(*(col(UncollectedDmmScene.number).ilike(prefix + "-%") for prefix in number_prefixes))
+68  |             )
+--------------------------------------------------------------------------------
+79  |                 candidates = list((await session.exec(stmt)).all())
+    -                 matched = [
+    -                     item
+    -                     for item in candidates
+    -                     if any(_matches_performer(item, name) for name in performers)
+    -                 ]
+80  +                 matched = [item for item in candidates if any(_matches_performer(item, name) for name in performers)]
+81  |                 return matched[offset : offset + limit], len(matched)
+--------------------------------------------------------------------------------
+207 |             await acquire_write_lock(session)
+    -             formal_numbers = (await session.exec(select(Metadata.number).where(col(Metadata.content_type) != ContentType.WESTERN))).all()
+208 +             formal_numbers = (
+209 +                 await session.exec(select(Metadata.number).where(col(Metadata.content_type) != ContentType.WESTERN))
+210 +             ).all()
+211 |             variants = _dmm_number_variants([str(value) for value in formal_numbers if value])
+212 |             if not variants:
+213 |                 return 0, []
+    -             items = list((await session.exec(
+    -                 select(UncollectedDmmScene).where(
+    -                     func.upper(col(UncollectedDmmScene.number)).in_(variants)
+    -                 )
+    -             )).all())
+214 +             items = list(
+215 +                 (
+216 +                     await session.exec(
+217 +                         select(UncollectedDmmScene).where(func.upper(col(UncollectedDmmScene.number)).in_(variants))
+218 +                     )
+219 +                 ).all()
+220 +             )
+221 |             paths = [item.poster_path for item in items if item.poster_path]
+    |
+
+unformatted: File would be reformatted
+   --> src\amane\db\repos\uncollected_scenes.py:68:40
+    |
+67  |                 await session.exec(
+    -                     select(Metadata.id).where(
+68  +                     select(Metadata.id)
+69  +                     .where(
+70  |                         func.lower(col(Metadata.theporndb_uuid)) == normalized_uuid,
+71  |                         col(Metadata.content_type) == ContentType.WESTERN,
+    -                     ).limit(1)
+72  +                     )
+73  +                     .limit(1)
+74  |                 )
+--------------------------------------------------------------------------------
+253 |                         not performers
+    -                         or any(
+    -                             _matches_uncollected_scene_performer(item, name=name)
+    -                             for name in performers
+    -                         )
+254 +                         or any(_matches_uncollected_scene_performer(item, name=name) for name in performers)
+255 |                     )
+--------------------------------------------------------------------------------
+317 |                 await session.exec(
+    -                     select(Metadata.id).where(
+318 +                     select(Metadata.id)
+319 +                     .where(
+320 |                         func.lower(col(Metadata.theporndb_uuid)) == normalized_uuid,
+321 |                         col(Metadata.content_type) == ContentType.WESTERN,
+    -                     ).limit(1)
+322 +                     )
+323 +                     .limit(1)
+324 |                 )
+--------------------------------------------------------------------------------
+329 |                 await session.exec(
+    -                     select(UncollectedScene).where(
+    -                         func.lower(col(UncollectedScene.theporndb_uuid)) == normalized_uuid
+    -                     )
+330 +                     select(UncollectedScene).where(func.lower(col(UncollectedScene.theporndb_uuid)) == normalized_uuid)
+331 |                 )
+--------------------------------------------------------------------------------
+351 |                 return 0, []
+    -             items = list((await session.exec(
+    -                 select(UncollectedScene).where(func.lower(col(UncollectedScene.theporndb_uuid)).in_(collected))
+    -             )).all())
+352 +             items = list(
+353 +                 (
+354 +                     await session.exec(
+355 +                         select(UncollectedScene).where(func.lower(col(UncollectedScene.theporndb_uuid)).in_(collected))
+356 +                     )
+357 +                 ).all()
+358 +             )
+359 |             image_urls = [item.image_url for item in items if item.image_url]
+    |
+
+unformatted: File would be reformatted
+   --> src\amane\db\repos\uncollected_streaming_scenes.py:22:70
+    |
+21  |     return not needle or any(
+    -         isinstance(value, str) and value.strip().casefold() == needle
+    -         for value in item.performers or []
+22  +         isinstance(value, str) and value.strip().casefold() == needle for value in item.performers or []
+23  |     )
+--------------------------------------------------------------------------------
+43  |         if sources:
+    -             conditions.append(
+    -                 col(UncollectedStreamingScene.source).in_(sources)
+    -             )
+44  +             conditions.append(col(UncollectedStreamingScene.source).in_(sources))
+45  |         if query.strip():
+--------------------------------------------------------------------------------
+58  |                 candidates = list((await session.exec(stmt)).all())
+    -                 matched = [
+    -                     item
+    -                     for item in candidates
+    -                     if any(_matches_performer(item, name) for name in performers)
+    -                 ]
+59  +                 matched = [item for item in candidates if any(_matches_performer(item, name) for name in performers)]
+60  |                 return matched[offset : offset + limit], len(matched)
+--------------------------------------------------------------------------------
+69  |         async with self._session() as session:
+    -             rows = (
+    -                 await session.exec(
+    -                     select(UncollectedStreamingScene.performers).distinct()
+    -                 )
+    -             ).all()
+    -             sources = (
+    -                 await session.exec(select(UncollectedStreamingScene.source).distinct())
+    -             ).all()
+70  +             rows = (await session.exec(select(UncollectedStreamingScene.performers).distinct())).all()
+71  +             sources = (await session.exec(select(UncollectedStreamingScene.source).distinct())).all()
+72  |         names: dict[str, str] = {}
+--------------------------------------------------------------------------------
+117 |             expected = (
+    -                 r"HEYZO-[0-9]+" if source == "heyzo"
+    -                 else r"[0-9]{6}-[0-9]{3}" if source == "caribbeancom"
+    -                 else r"[0-9]{6}_[0-9]{2}" if source == "10musume"
+118 +                 r"HEYZO-[0-9]+"
+119 +                 if source == "heyzo"
+120 +                 else r"[0-9]{6}-[0-9]{3}"
+121 +                 if source == "caribbeancom"
+122 +                 else r"[0-9]{6}_[0-9]{2}"
+123 +                 if source == "10musume"
+124 |                 else r"[0-9]{6}_[0-9]{3}"
+125 |             )
+    -             if source in {"10musume", "1pondo", "pacopacomama", "caribbeancom", "heyzo"} and re.fullmatch(expected, number, re.IGNORECASE):
+126 +             if source in {"10musume", "1pondo", "pacopacomama", "caribbeancom", "heyzo"} and re.fullmatch(
+127 +                 expected, number, re.IGNORECASE
+128 +             ):
+129 |                 normalized.setdefault(number, {**scene, "source": source, "number": number})
+--------------------------------------------------------------------------------
+162 |                         current.performers = list(scene.get("performers") or [])
+    -                         if (
+    -                             current.poster_path
+    -                             and incoming_path
+    -                             and current.poster_path != incoming_path
+    -                         ):
+163 +                         if current.poster_path and incoming_path and current.poster_path != incoming_path:
+164 |                             replaced_paths.append(current.poster_path)
+--------------------------------------------------------------------------------
+191 |             await acquire_write_lock(session)
+    -             formal_numbers = (await session.exec(select(func.upper(col(Metadata.number))).where(col(Metadata.content_type) != ContentType.WESTERN))).all()
+192 +             formal_numbers = (
+193 +                 await session.exec(
+194 +                     select(func.upper(col(Metadata.number))).where(col(Metadata.content_type) != ContentType.WESTERN)
+195 +                 )
+196 +             ).all()
+197 |             collected = {str(value) for value in formal_numbers if value}
+198 |             if not collected:
+199 |                 return 0, []
+    -             items = list((await session.exec(
+    -                 select(UncollectedStreamingScene).where(
+    -                     func.upper(col(UncollectedStreamingScene.number)).in_(collected)
+    -                 )
+    -             )).all())
+200 +             items = list(
+201 +                 (
+202 +                     await session.exec(
+203 +                         select(UncollectedStreamingScene).where(
+204 +                             func.upper(col(UncollectedStreamingScene.number)).in_(collected)
+205 +                         )
+206 +                     )
+207 +                 ).all()
+208 +             )
+209 |             paths = [item.poster_path for item in items if item.poster_path]
+    |
+
+unformatted: File would be reformatted
+   --> src\amane\db\repos\western_subscriptions.py:70:75
+    |
+69  |                 await session.exec(
+    -                     select(WesternSubscriptionScene.task_id, func.count())
+    -                     .group_by(col(WesternSubscriptionScene.task_id))
+70  +                     select(WesternSubscriptionScene.task_id, func.count()).group_by(
+71  +                         col(WesternSubscriptionScene.task_id)
+72  +                     )
+73  |                 )
+--------------------------------------------------------------------------------
+118 |
+    -     async def set_western_subscription_auto(
+    -         self, task_id: str, enabled: bool
+    -     ) -> WesternSubscriptionTask | None:
+119 +     async def set_western_subscription_auto(self, task_id: str, enabled: bool) -> WesternSubscriptionTask | None:
+120 |         async with self._session() as session:
+--------------------------------------------------------------------------------
+212 |
+    -     async def save_western_subscription_scene_batch(
+    -         self, task_id: str, scenes: list[dict[str, Any]]
+    -     ) -> int:
+213 +     async def save_western_subscription_scene_batch(self, task_id: str, scenes: list[dict[str, Any]]) -> int:
+214 |         """按任务 + ThePornDB UUID 去重, 并在写入前排除正式欧美片库作品."""
+--------------------------------------------------------------------------------
+295 |             candidates = [
+    -                 item for item in candidates
+    -                 if any(_matches_subscription_performer(item, name) for name in performers)
+296 +                 item for item in candidates if any(_matches_subscription_performer(item, name) for name in performers)
+297 |             ]
+298 |         if performer_name and performer_name.strip():
+    -             candidates = [
+    -                 item for item in candidates
+    -                 if _matches_subscription_performer(item, performer_name)
+    -             ]
+299 +             candidates = [item for item in candidates if _matches_subscription_performer(item, performer_name)]
+300 |         return candidates[offset : offset + limit], len(candidates)
+    |
+
+unformatted: File would be reformatted
+   --> src\amane\handlers\scrape.py:141:17
+    |
+140 |                 # 强制刮削按调用方指定的 Metadata ID 锁定目标; 不预先按 UUID 查询本地作品.
+    -                     return TaskResult(success=False, error="指定的 ThePornDB UUID 与目标 Metadata 的身份不一致")
+141 +                 return TaskResult(success=False, error="指定的 ThePornDB UUID 与目标 Metadata 的身份不一致")
+142 |             match_number = identity_metadata.number
+--------------------------------------------------------------------------------
+396 |         if content_type != ContentType.WESTERN and (
+    -             payload.metadata_id is not None
+    -             or (payload.allow_number_variants and route_key != "uncensored_streaming")
+397 +             payload.metadata_id is not None or (payload.allow_number_variants and route_key != "uncensored_streaming")
+398 |         ):
+--------------------------------------------------------------------------------
+707 |             self._tag_mappings.observe(meta.tags, source=meta.field_sources.get("tags"))
+    -
+708 |
+    |
+
+unformatted: File would be reformatted
+   --> src\amane\llm\scheduler.py:145:62
+    |
+144 |                             if not request.future.done():
+    -                                 request.future.set_exception(
+    -                                     RuntimeError("LLM model operation was cancelled")
+    -                                 )
+145 +                                 request.future.set_exception(RuntimeError("LLM model operation was cancelled"))
+146 |                             continue
+--------------------------------------------------------------------------------
+152 |                     if not request.future.done():
+    -                         request.future.set_exception(
+    -                             LLMRequestTimeout("LLM model request timed out")
+    -                         )
+153 +                         request.future.set_exception(LLMRequestTimeout("LLM model request timed out"))
+154 |                     continue
+    |
+
+unformatted: File would be reformatted
+   --> src\amane\mappings\dmm_identity_store.py:54:12
+    |
+53  |             raise ValueError(f"DMM 未收录映射文件读取失败：{exc}") from exc
+    -         if not isinstance(data, dict) or not isinstance(data.get("actors"), dict) or not isinstance(data.get("tags"), dict):
+54  +         if (
+55  +             not isinstance(data, dict)
+56  +             or not isinstance(data.get("actors"), dict)
+57  +             or not isinstance(data.get("tags"), dict)
+58  +         ):
+59  |             raise ValueError("DMM 未收录映射文件格式错误")
+--------------------------------------------------------------------------------
+117 |                 existing_names_for_id = [
+    -                     current_name
+    -                     for current_name, current_id in actors.items()
+    -                     if identifier in self._ids(current_id)
+118 +                     current_name for current_name, current_id in actors.items() if identifier in self._ids(current_id)
+119 |                 ]
+    -                 if (
+    -                     existing_ids == [identifier]
+    -                     and existing_names_for_id == [name]
+    -                 ):
+120 +                 if existing_ids == [identifier] and existing_names_for_id == [name]:
+121 |                     continue
+--------------------------------------------------------------------------------
+254 |             entries = [
+    -                 entry for entry in entries
+255 +                 entry
+256 +                 for entry in entries
+257 |                 if needle in entry["name"].casefold()
+--------------------------------------------------------------------------------
+339 |
+    -     def update_conflict(self, kind: str, group_id: int, side: str, entry: dict[str, Any] | None) -> list[dict[str, Any]]:
+340 +     def update_conflict(
+341 +         self, kind: str, group_id: int, side: str, entry: dict[str, Any] | None
+342 +     ) -> list[dict[str, Any]]:
+343 |         if side not in {"old", "new"}:
+--------------------------------------------------------------------------------
+353 |             else:
+    -                 validated = self._validate(kind, entry.get("name"), entry.get("ids") if kind == "tags" else [entry.get("id")])
+354 +                 validated = self._validate(
+355 +                     kind, entry.get("name"), entry.get("ids") if kind == "tags" else [entry.get("id")]
+356 +                 )
+357 |                 items[group_id - 1][side] = validated
+--------------------------------------------------------------------------------
+425 |             entry = self._validate(kind, name, ids)
+    -             candidate = (
+    -                 {"name": entry["name"], "id": entry["ids"][0]}
+    -                 if kind == "actors"
+    -                 else entry
+    -             )
+426 +             candidate = {"name": entry["name"], "id": entry["ids"][0]} if kind == "actors" else entry
+427 |             grouped.setdefault(entry["name"], []).append(candidate)
+--------------------------------------------------------------------------------
+462 |                     # IDs for one name are quarantined for manual review.
+    -                     unique_candidates = {
+    -                         (candidate["name"], candidate["id"]): candidate
+    -                         for candidate in candidates
+    -                     }
+463 +                     unique_candidates = {(candidate["name"], candidate["id"]): candidate for candidate in candidates}
+464 |                     candidates = list(unique_candidates.values())
+    |
+
+unformatted: File would be reformatted
+  --> src\amane\mappings\dmm_uncollected_store.py:66:21
+   |
+65 |             conflict_sides = [
+   -                 side
+   -                 for row in conflicts
+   -                 for side in (row.get("old"), row.get("new"))
+   -                 if isinstance(side, dict)
+66 +                 side for row in conflicts for side in (row.get("old"), row.get("new")) if isinstance(side, dict)
+67 |             ]
+--------------------------------------------------------------------------------
+79 |                 identifier = ""
+   -             if identifier and any(str(side.get("id")) == identifier for side in conflict_sides if side.get("id") is not None):
+80 +             if identifier and any(
+81 +                 str(side.get("id")) == identifier for side in conflict_sides if side.get("id") is not None
+82 +             ):
+83 |                 raise ValueError(f"DMM 演员 ID 仍处于映射冲突复查中，需先处理冲突：{name}")
+   |
+
+unformatted: File would be reformatted
+   --> src\amane\mappings\streaming_identity_store.py:90:64
+    |
+89  |                                 for index in range(1, len(combined)):
+    -                                     conflicts["actors"].append({
+    -                                         "reason": "name",
+    -                                         "old": {"name": name, "id": combined[index - 1]},
+    -                                         "new": {"name": name, "id": combined[index]},
+    -                                     })
+90  +                                     conflicts["actors"].append(
+91  +                                         {
+92  +                                             "reason": "name",
+93  +                                             "old": {"name": name, "id": combined[index - 1]},
+94  +                                             "new": {"name": name, "id": combined[index]},
+95  +                                         }
+96  +                                     )
+97  |
+--------------------------------------------------------------------------------
+103 |                             if name and ids:
+    -                                 data["tags"][name] = list(dict.fromkeys([
+    -                                     *self._ids(data["tags"].get(name)),
+    -                                     *ids,
+    -                                 ]))
+104 +                                 data["tags"][name] = list(
+105 +                                     dict.fromkeys(
+106 +                                         [
+107 +                                             *self._ids(data["tags"].get(name)),
+108 +                                             *ids,
+109 +                                         ]
+110 +                                     )
+111 +                                 )
+112 |
+--------------------------------------------------------------------------------
+123 |                 for index in range(1, len(candidates)):
+    -                     conflicts["actors"].append({
+    -                         "reason": "id",
+    -                         "old": candidates[index - 1],
+    -                         "new": candidates[index],
+    -                     })
+124 +                     conflicts["actors"].append(
+125 +                         {
+126 +                             "reason": "id",
+127 +                             "old": candidates[index - 1],
+128 +                             "new": candidates[index],
+129 +                         }
+130 +                     )
+131 |
+    |
+
+unformatted: File would be reformatted
+   --> src\amane\parsing\file_info.py:241:15
+    |
+240 |     return tuple(
+    -         source
+    -         for source, pattern in UNCENSORED_STREAMING_NUMBER_PATTERNS
+    -         if pattern.fullmatch(number.strip())
+241 +         source for source, pattern in UNCENSORED_STREAMING_NUMBER_PATTERNS if pattern.fullmatch(number.strip())
+242 |     )
+    |
+
+unformatted: File would be reformatted
+   --> src\amane\tags\mapping_suggestions.py:51:22
+    |
+50  | )
+    - _STRUCTURAL_FIELDS = _ORIGINAL_FIELDS | _TRANSLATION_FIELDS | frozenset(
+    -     {
+    -         "suggestion",
+    -         "suggestions",
+    -         "translations",
+    -         "result",
+    -         "results",
+    -         "data",
+    -         "items",
+    -         "output",
+    -         "outputs",
+    -         "mapping",
+    -         "mappings",
+    -         "response",
+    -         "content",
+    -         "answer",
+    -     }
+51  + _STRUCTURAL_FIELDS = (
+52  +     _ORIGINAL_FIELDS
+53  +     | _TRANSLATION_FIELDS
+54  +     | frozenset(
+55  +         {
+56  +             "suggestion",
+57  +             "suggestions",
+58  +             "translations",
+59  +             "result",
+60  +             "results",
+61  +             "data",
+62  +             "items",
+63  +             "output",
+64  +             "outputs",
+65  +             "mapping",
+66  +             "mappings",
+67  +             "response",
+68  +             "content",
+69  +             "answer",
+70  +         }
+71  +     )
+72  | )
+--------------------------------------------------------------------------------
+158 |                 # 部分模型会把键和值颠倒；只在非结构字段上尝试反向识别。
+    -                 normalized_key = (
+    -                     key.casefold().replace("_", "").replace("-", "") if isinstance(key, str) else ""
+    -                 )
+159 +                 normalized_key = key.casefold().replace("_", "").replace("-", "") if isinstance(key, str) else ""
+160 |                 if (
+--------------------------------------------------------------------------------
+191 |
+    -     suggestions = {
+    -         original: next(iter(candidates[original]))
+    -         for original in originals
+    -         if candidates.get(original)
+    -     }
+192 +     suggestions = {original: next(iter(candidates[original])) for original in originals if candidates.get(original)}
+193 |     if not suggestions:
+    |
+
+unformatted: File would be reformatted
+   --> tests\api\test_saved_queries.py:90:1
+    |
+89  |         assert body["entity"] == entity
+    -
+90  +
+91  |         r = await client.get(f"/saved-queries/{body['id']}")
+--------------------------------------------------------------------------------
+158 |         sql=f"SELECT id FROM metadata WHERE id = {m1.id}",
+    -         entity=SavedQueryEntity.METADATA
+159 +         entity=SavedQueryEntity.METADATA,
+160 |     )
+--------------------------------------------------------------------------------
+175 |             "entity": "data",
+    -             },
+176 +         },
+177 |     )
+    |
+
+unformatted: File would be reformatted
+  --> tests\api\test_tag_mapping_suggestion_parser.py:44:82
+   |
+43 | def test_parse_mapping_suggestions_does_not_infer_reverse_pairs_when_direct_keys_exist() -> None:
+   -     assert parse_mapping_suggestions('{"Fisting": "拳交"}', ["Fisting", "拳交"]) == {
+   -         "Fisting": "拳交"
+   -     }
+44 +     assert parse_mapping_suggestions('{"Fisting": "拳交"}', ["Fisting", "拳交"]) == {"Fisting": "拳交"}
+45 |
+46 |
+47 | def test_parse_mapping_suggestions_keeps_partial_results() -> None:
+   -     assert parse_mapping_suggestions('{"Fisting": "拳交"}', ["Fisting", "Airtight"]) == {
+   -         "Fisting": "拳交"
+   -     }
+48 +     assert parse_mapping_suggestions('{"Fisting": "拳交"}', ["Fisting", "Airtight"]) == {"Fisting": "拳交"}
+49 |
+   |
+
+unformatted: File would be reformatted
+   --> tests\api\test_tag_mappings.py:411:1
+    |
+410 |     assert calls == 2
+    -
+    |
+
+unformatted: File would be reformatted
+   --> tests\api\test_uncollected_aventertainments.py:38:41
+    |
+37  |     assert (
+    -         results["HEY-222"]["poster_url"]
+    -         == "https://imgs02.aventertainments.com/archive/jacket_images/dvd1hey-222.webp"
+38  +         results["HEY-222"]["poster_url"] == "https://imgs02.aventertainments.com/archive/jacket_images/dvd1hey-222.webp"
+39  |     )
+40  |
+41  +
+42  | @pytest.mark.asyncio
+--------------------------------------------------------------------------------
+61  |         config=SimpleNamespace(
+    -             hot=SimpleNamespace(
+    -                 scraping=SimpleNamespace(uncollected_number_mapping_rules=[r"HEY-(\d+)=>HEYZO-\1"])
+    -             )
+62  +             hot=SimpleNamespace(scraping=SimpleNamespace(uncollected_number_mapping_rules=[r"HEY-(\d+)=>HEYZO-\1"]))
+63  |         ),
+--------------------------------------------------------------------------------
+72  |
+73  +
+74  | def test_product_title_ignores_repeated_cast_count_placeholders() -> None:
+75  |     assert _actors_from_product_title("Title : 総勢12名 総勢12名") == []
+76  |     assert _actors_from_product_title("Title：天音りん、総勢12名") == ["天音りん"]
+77  |
+78  +
+79  | def test_result_page_parser_reads_actual_last_page() -> None:
+--------------------------------------------------------------------------------
+132 |         web_client=FakeWebClient(),
+    -         config=SimpleNamespace(
+    -             hot=SimpleNamespace(scraping=SimpleNamespace(uncollected_number_mapping_rules=[]))
+    -         ),
+133 +         config=SimpleNamespace(hot=SimpleNamespace(scraping=SimpleNamespace(uncollected_number_mapping_rules=[]))),
+134 |     )
+--------------------------------------------------------------------------------
+144 |
+    -
+145 | @pytest.mark.asyncio
+--------------------------------------------------------------------------------
+163 |         web_client=FakeWebClient(),
+    -         config=SimpleNamespace(
+    -             hot=SimpleNamespace(scraping=SimpleNamespace(number_mapping_rules=[]))
+    -         ),
+164 +         config=SimpleNamespace(hot=SimpleNamespace(scraping=SimpleNamespace(number_mapping_rules=[]))),
+165 |     )
+--------------------------------------------------------------------------------
+247 | @pytest.mark.asyncio
+    - async def test_build_full_update_downloads_replacement_poster_and_cleans_old_file(
+    -     monkeypatch, tmp_path
+    - ) -> None:
+248 + async def test_build_full_update_downloads_replacement_poster_and_cleans_old_file(monkeypatch, tmp_path) -> None:
+249 |     from amane.api.routes.uncollected_aventertainments import (
+--------------------------------------------------------------------------------
+314 |     assert result["unavailable"] == 0
+    -     assert downloads == [
+    -         "https://imgs02.aventertainments.com/new/jacket_images/hey-223.webp"
+    -     ]
+315 +     assert downloads == ["https://imgs02.aventertainments.com/new/jacket_images/hey-223.webp"]
+316 |     assert new_file.is_file()
+    |
+
+unformatted: File would be reformatted
+   --> tests\api\test_uncollected_aventertainments_search.py:44:25
+    |
+43  |
+    -     assert captured == [
+    -         {"_path": "/dvd/idoldetail", "lang": "2", "cat": "29", "idol": "椎名みゆ"}
+    -     ]
+44  +     assert captured == [{"_path": "/dvd/idoldetail", "lang": "2", "cat": "29", "idol": "椎名みゆ"}]
+45  |     assert list(results) == ["HEY-222"]
+--------------------------------------------------------------------------------
+117 |     assert set(results) == {"PT-02", "RED098"}
+    -     assert results["PT-02"]["poster_url"] == (
+    -         "https://www.aventertainments.com/archive/jacket_images/dvd1pt-02.webp"
+    -     )
+118 +     assert results["PT-02"]["poster_url"] == ("https://www.aventertainments.com/archive/jacket_images/dvd1pt-02.webp")
+119 |     assert results["RED098"]["poster_url"] == (
+    |
+
+unformatted: File would be reformatted
+   --> tests\api\test_uncollected_caribbeancom_search.py:37:32
+    |
+36  |     assert result == []
+    -     assert requested_paths == [
+    -         "/search/%C4%CD%CB%DC%CC%C0%C6%FC%B9%E1/1.html"
+    -     ]
+37  +     assert requested_paths == ["/search/%C4%CD%CB%DC%CC%C0%C6%FC%B9%E1/1.html"]
+38  |
+--------------------------------------------------------------------------------
+98  |     assert len(rows) == 20
+    -     assert requested_urls == [
+    -         "https://www.caribbeancom.com/search/test/1.html"
+    -     ]
+99  +     assert requested_urls == ["https://www.caribbeancom.com/search/test/1.html"]
+100 |
+--------------------------------------------------------------------------------
+172 | def test_caribbeancom_total_count_parses_thousands_separator() -> None:
+    -     assert uncollected_streaming._caribbeancom_total_count(
+    -         "<h1>検索結果 (1,234件)</h1>"
+    -     ) == 1234
+    -
+173 +     assert uncollected_streaming._caribbeancom_total_count("<h1>検索結果 (1,234件)</h1>") == 1234
+174 |
+--------------------------------------------------------------------------------
+191 |     assert rows == []
+    -     assert requested_urls == [
+    -         "https://www.caribbeancom.com/search/test/1.html"
+    -     ]
+192 +     assert requested_urls == ["https://www.caribbeancom.com/search/test/1.html"]
+193 |
+--------------------------------------------------------------------------------
+232 |     assert len(rows) == 30
+    -     assert requested_urls == [
+    -         "https://www.caribbeancom.com/search/test/1.html"
+    -     ]
+233 +     assert requested_urls == ["https://www.caribbeancom.com/search/test/1.html"]
+234 |
+--------------------------------------------------------------------------------
+244 |             html = (
+    -                 _caribbeancom_result_page(31, numbers)
+    -                 if url.endswith("/1.html")
+    -                 else _caribbeancom_result_page(31, [])
+245 +                 _caribbeancom_result_page(31, numbers) if url.endswith("/1.html") else _caribbeancom_result_page(31, [])
+246 |             )
+    |
+
+unformatted: File would be reformatted
+   --> tests\api\test_uncollected_dmm_scenes.py:42:81
+    |
+41  | @pytest.mark.asyncio(loop_scope="function")
+    - async def test_dmm_build_incremental_reuses_existing_poster_without_downloading(
+    -     monkeypatch, tmp_path
+    - ) -> None:
+42  + async def test_dmm_build_incremental_reuses_existing_poster_without_downloading(monkeypatch, tmp_path) -> None:
+43  |     from types import SimpleNamespace
+--------------------------------------------------------------------------------
+119 | @pytest.mark.asyncio(loop_scope="function")
+    - async def test_dmm_build_full_update_replaces_poster_and_cleans_old_file(
+    -     monkeypatch, tmp_path
+    - ) -> None:
+120 + async def test_dmm_build_full_update_replaces_poster_and_cleans_old_file(monkeypatch, tmp_path) -> None:
+121 |     from pathlib import Path
+    |
+
+unformatted: File would be reformatted
+   --> tests\api\test_uncollected_scenes.py:254:37
+    |
+253 |             if params["page"] == 1:
+    -                 return FakeResponse({
+    -                     "data": [{"id": index, "name": f"Other {index}"} for index in range(25)],
+254 +                 return FakeResponse(
+255 +                     {
+256 +                         "data": [{"id": index, "name": f"Other {index}"} for index in range(25)],
+257 +                         "meta": {"last": 2},
+258 +                     }
+259 +                 )
+260 +             return FakeResponse(
+261 +                 {
+262 +                     "data": [{"id": 9876, "name": "Gonzo.com.21.10.26"}],
+263 |                     "meta": {"last": 2},
+    -                 })
+    -             return FakeResponse({
+    -                 "data": [{"id": 9876, "name": "Gonzo.com.21.10.26"}],
+    -                 "meta": {"last": 2},
+    -             })
+264 +                 }
+265 +             )
+266 |
+--------------------------------------------------------------------------------
+442 |                 return FakeResponse({"data": [{"id": index, "name": f"Other {index}"} for index in range(25)]})
+    -             return FakeResponse({
+    -                 "data": [{"id": "tag-uuid", "name": "Exact Tag"}],
+    -                 "meta": {"last": 2},
+    -             })
+443 +             return FakeResponse(
+444 +                 {
+445 +                     "data": [{"id": "tag-uuid", "name": "Exact Tag"}],
+446 +                     "meta": {"last": 2},
+447 +                 }
+448 +             )
+449 |
+    |
+
+unformatted: File would be reformatted
+   --> tests\api\test_uncollected_streaming_build.py:45:25
+    |
+44  |         filename = f"existing-{scene['source']}{suffix}"
+    -         relative_path = (
+    -             Path("uncollected-scenes")
+    -             / "streaming"
+    -             / scene["source"]
+    -             / "posters"
+    -             / filename
+    -         )
+45  +         relative_path = Path("uncollected-scenes") / "streaming" / scene["source"] / "posters" / filename
+46  |         path = data_dir / relative_path
+--------------------------------------------------------------------------------
+65  |         searched.append(source)
+    -         return [
+    -             {**scene, "source": source}
+    -             for scene in _SHARED_SCENES
+    -             if scene["source"] == source
+    -         ]
+66  +         return [{**scene, "source": source} for scene in _SHARED_SCENES if scene["source"] == source]
+67  |
+--------------------------------------------------------------------------------
+162 |     assert set(searched) == {"10musume", "1pondo", "pacopacomama"}
+    -     assert set(downloaded_urls) == {
+    -         scene["poster_url"] for scene in _SHARED_SCENES
+    -     }
+163 +     assert set(downloaded_urls) == {scene["poster_url"] for scene in _SHARED_SCENES}
+164 |
+--------------------------------------------------------------------------------
+180 |         assert new_relative_path != _old_relative_path
+    -
+181 |
+--------------------------------------------------------------------------------
+205 |     seeded = await repo.add_uncollected_streaming_scenes(
+    -         [{
+    -             **_HEYZO_SCENE,
+    -             "poster_path": old_relative.as_posix(),
+    -         }]
+206 +         [
+207 +             {
+208 +                 **_HEYZO_SCENE,
+209 +                 "poster_path": old_relative.as_posix(),
+210 +             }
+211 +         ]
+212 |     )
+--------------------------------------------------------------------------------
+298 |     seeded = await repo.add_uncollected_streaming_scenes(
+    -         [{
+    -             **_HEYZO_SCENE,
+    -             "poster_path": old_relative.as_posix(),
+    -         }]
+299 +         [
+300 +             {
+301 +                 **_HEYZO_SCENE,
+302 +                 "poster_path": old_relative.as_posix(),
+303 +             }
+304 +         ]
+305 |     )
+--------------------------------------------------------------------------------
+407 |     result = await _download_streaming_posters(
+    -         [{
+    -             "source": "heyzo",
+    -             "number": "HEYZO-1206",
+    -             "poster_url": "https://images.example/heyzo-1206.webp",
+    -         }],
+408 +         [
+409 +             {
+410 +                 "source": "heyzo",
+411 +                 "number": "HEYZO-1206",
+412 +                 "poster_url": "https://images.example/heyzo-1206.webp",
+413 +             }
+414 +         ],
+415 |         runtime,
+--------------------------------------------------------------------------------
+422 |     assert foreign_file.read_bytes() == b"Caribbeancom poster"
+    -
+423 |
+    |
+
+unformatted: File would be reformatted
+  --> tests\api\test_western_subscriptions.py:25:1
+   |
+24 |
+25 +
+26 | @pytest.mark.asyncio
+--------------------------------------------------------------------------------
+55 |         "/western-subscriptions/tasks",
+   -         json={"performer": " Performer A ", "studio": "", "tag": "", "date": "2026-12-01", "mode": "manual", "interval_hours": None},
+56 +         json={
+57 +             "performer": " Performer A ",
+58 +             "studio": "",
+59 +             "tag": "",
+60 +             "date": "2026-12-01",
+61 +             "mode": "manual",
+62 +             "interval_hours": None,
+63 +         },
+64 |     )
+   |
+
+unformatted: File would be reformatted
+   --> tests\crawlers\test_dmm.py:256:1
+    |
+255 |
+256 +
+257 | @pytest.mark.asyncio
+--------------------------------------------------------------------------------
+296 |     assert mappings.resolve_actor("Actor B") is None
+    -
+    |
+
+unformatted: File would be reformatted
+  --> tests\crawlers\test_streaming_actor_identity.py:23:10
+   |
+22 |         ),
+   -         ("碧しの, 佐々木ゆき", ["1868", "4503"], [
+   -             {"name": "碧しの", "id": "1868"},
+   -             {"name": "佐々木ゆき", "id": "4503"},
+   -         ]),
+23 +         (
+24 +             "碧しの, 佐々木ゆき",
+25 +             ["1868", "4503"],
+26 +             [
+27 +                 {"name": "碧しの", "id": "1868"},
+28 +                 {"name": "佐々木ゆき", "id": "4503"},
+29 +             ],
+30 +         ),
+31 |     ],
+   |
+
+unformatted: File would be reformatted
+  --> tests\db\test_remove_agent_sessions_migration.py:50:43
+   |
+49 |         columns = {column["name"] for column in inspector.get_columns("saved_queries")}
+   -         assert "session_id" not in columns
+50 +         assert "session_id" not in columns
+51 |         assert "persisted" not in columns
+   -         rows = conn.execute(
+   -             text("SELECT name, description FROM saved_queries ORDER BY name")
+   -         ).all()
+52 +         rows = conn.execute(text("SELECT name, description FROM saved_queries ORDER BY name")).all()
+53 |         assert rows == [("saved", "keep me")]
+--------------------------------------------------------------------------------
+62 |         assert columns["persisted"]["default"] is None
+   -         rows = conn.execute(
+   -             text("SELECT name, persisted, session_id FROM saved_queries ORDER BY name")
+   -         ).all()
+63 +         rows = conn.execute(text("SELECT name, persisted, session_id FROM saved_queries ORDER BY name")).all()
+64 |         assert rows == [("saved", 1, None)]
+   |
+
+unformatted: File would be reformatted
+    --> tests\db\test_repository.py:2694:1
+     |
+2693 |
+2694 +
+2695 | class TestGlobalMediaPathRegistration:
+     |
+
+unformatted: File would be reformatted
+  --> tests\db\test_uncollected_actor_build_status.py:53:16
+   |
+52 |         assert {"mode", "actor_name"} <= columns
+   -         assert conn.execute(
+   -             text(
+   -                 "SELECT mode FROM uncollected_scene_actor_builds WHERE actor_name = 'Legacy Actor'"
+   -             )
+   -         ).scalar_one() == "western"
+53 +         assert (
+54 +             conn.execute(
+55 +                 text("SELECT mode FROM uncollected_scene_actor_builds WHERE actor_name = 'Legacy Actor'")
+56 +             ).scalar_one()
+57 +             == "western"
+58 +         )
+59 |
+   |
+
+unformatted: File would be reformatted
+   --> tests\db\test_uncollected_aventertainments_scenes.py:41:10
+    |
+40  |     updated = await repo.add_uncollected_aventertainments_scenes(
+    -         [{"number": "HEY-222", "performers": ["咲乃柑菜"], "poster_path": "uncollected-scenes/aventertainments/posters/replaced.webp"}],
+41  +         [
+42  +             {
+43  +                 "number": "HEY-222",
+44  +                 "performers": ["咲乃柑菜"],
+45  +                 "poster_path": "uncollected-scenes/aventertainments/posters/replaced.webp",
+46  +             }
+47  +         ],
+48  |         full_update=True,
+--------------------------------------------------------------------------------
+83  |     await repo.add_uncollected_aventertainments_scenes(
+    -         [{"number": "HEYZO-224", "performers": [], "poster_path": "uncollected-scenes/aventertainments/posters/ave.webp"}]
+84  +         [
+85  +             {
+86  +                 "number": "HEYZO-224",
+87  +                 "performers": [],
+88  +                 "poster_path": "uncollected-scenes/aventertainments/posters/ave.webp",
+89  +             }
+90  +         ]
+91  |     )
+--------------------------------------------------------------------------------
+101 |
+102 +
+103 | @pytest.mark.asyncio(loop_scope="function")
+    |
+
+unformatted: File would be reformatted
+  --> tests\db\test_uncollected_dmm_scenes.py:39:10
+   |
+38 |     await repo.add_uncollected_dmm_scenes(
+   -         [{"number": "ABP-124", "delivery_date": "", "performers": [], "poster_path": "uncollected-scenes/dmm/posters/dmm.webp"}]
+39 +         [
+40 +             {
+41 +                 "number": "ABP-124",
+42 +                 "delivery_date": "",
+43 +                 "performers": [],
+44 +                 "poster_path": "uncollected-scenes/dmm/posters/dmm.webp",
+45 +             }
+46 +         ]
+47 |     )
+--------------------------------------------------------------------------------
+57 |
+58 +
+59 | @pytest.mark.asyncio(loop_scope="function")
+   |
+
+unformatted: File would be reformatted
+  --> tests\db\test_uncollected_streaming_scenes.py:68:10
+   |
+67 |     await repo.add_uncollected_streaming_scenes(
+   -         [{
+   -             "source": "pacopacomama",
+   -             "number": "123456_002",
+   -             "delivery_date": "",
+   -             "performers": [],
+   -             "poster_path": "uncollected-scenes/streaming/pacopacomama/posters/paco.webp",
+   -         }]
+68 +         [
+69 +             {
+70 +                 "source": "pacopacomama",
+71 +                 "number": "123456_002",
+72 +                 "delivery_date": "",
+73 +                 "performers": [],
+74 +                 "poster_path": "uncollected-scenes/streaming/pacopacomama/posters/paco.webp",
+75 +             }
+76 +         ]
+77 |     )
+--------------------------------------------------------------------------------
+87 |
+88 +
+89 | @pytest.mark.asyncio(loop_scope="function")
+   |
+
+unformatted: File would be reformatted
+    --> tests\handlers\test_scraper.py:209:42
+     |
+208  |             resource_store=resource_store,
+     -             pipeline_config=_config_with(
+     -                 {"uncensored_streaming": [SiteName.PONDO, SiteName.PACOPACOMAMA]}
+     -             ),
+209  +             pipeline_config=_config_with({"uncensored_streaming": [SiteName.PONDO, SiteName.PACOPACOMAMA]}),
+210  |         )
+211  |
+     -         result = await h.handle(
+     -             ScrapePayload(number="102910_123", content_type=ContentType.UNCENSORED)
+     -         )
+212  +         result = await h.handle(ScrapePayload(number="102910_123", content_type=ContentType.UNCENSORED))
+213  |
+--------------------------------------------------------------------------------
+2472 |
+2473 +
+2474 | @pytest.mark.asyncio(loop_scope="function")
+     |
+
+unformatted: File would be reformatted
+  --> tests\scheduler\test_western_subscriptions.py:38:12
+   |
+37 | def test_latest_valid_scene_date_ignores_invalid_dates_and_does_not_depend_on_order():
+   -     assert _latest_valid_scene_date(
+   -         [
+   -             {"date": "2026-12-01"},
+   -             {"date": "not-a-date"},
+   -             {"date": "2026-12-04T00:00:00Z"},
+   -             {"date": ""},
+   -             {"date": "2026.12.03"},
+   -         ]
+   -     ) == "2026-12-04"
+38 +     assert (
+39 +         _latest_valid_scene_date(
+40 +             [
+41 +                 {"date": "2026-12-01"},
+42 +                 {"date": "not-a-date"},
+43 +                 {"date": "2026-12-04T00:00:00Z"},
+44 +                 {"date": ""},
+45 +                 {"date": "2026.12.03"},
+46 +             ]
+47 +         )
+48 +         == "2026-12-04"
+49 +     )
+50 |     assert _latest_valid_scene_date([{"date": "invalid"}]) is None
+   |
+
+unformatted: File would be reformatted
+  --> tests\test_aventertainments_mapping_store.py:19:13
+   |
+18 |     assert (tmp_path / "mappings" / "aventertainments_uncollected_mappings.json").is_file()
+   -     assert (
+   -         tmp_path / "mappings" / "aventertainments_uncollected_tags_exceptions.json"
+   -     ).is_file()
+   -
+19 +     assert (tmp_path / "mappings" / "aventertainments_uncollected_tags_exceptions.json").is_file()
+20 |
+   |
+
+unformatted: File would be reformatted
+   --> tests\test_dmm_identity_store.py:190:1
+    |
+189 |         raise AssertionError("conflict resolution must not overwrite an existing name mapping")
+    -
+    |
+
+unformatted: File would be reformatted
+  --> tests\test_dmm_uncollected_mapping_store.py:94:1
+   |
+93 |     assert store.resolve_actor("北野 未奈") == "1068671"
+   -
+   |
+
+unformatted: File would be reformatted
+   --> tests\test_streaming_uncollected_parser.py:100:33
+    |
+99  |     for source, base in bases.items():
+    -         client = _FakeWebClient(
+    -             [{"TotalRows": 2, "SplitSize": 50, "Rows": [{"MovieID": "123456_001"}]}]
+    -         )
+100 +         client = _FakeWebClient([{"TotalRows": 2, "SplitSize": 50, "Rows": [{"MovieID": "123456_001"}]}])
+101 |         runtime = SimpleNamespace(web_client=client)
+--------------------------------------------------------------------------------
+140 |     ]
+    -
+141 |
+142 |
+143 | def test_caribbeancom_date_normalization_handles_iso_datetime():
+    -     scenes = _normalize_caribbeancom_rows([
+    -         {
+    -             "MovieID": "112826-001",
+    -             "Release": "2025-05-06T00:00:00.000Z",
+    -             "ActressesJa": ["演员甲"],
+    -         }
+    -     ])
+144 +     scenes = _normalize_caribbeancom_rows(
+145 +         [
+146 +             {
+147 +                 "MovieID": "112826-001",
+148 +                 "Release": "2025-05-06T00:00:00.000Z",
+149 +                 "ActressesJa": ["演员甲"],
+150 +             }
+151 +         ]
+152 +     )
+153 |     assert scenes[0]["delivery_date"] == "2025-05-06"
+--------------------------------------------------------------------------------
+174 |     rows = _parse_caribbeancom_cards(html)
+    -     assert rows == [{
+    -         "MovieID": "112826-001",
+    -         "Release": "2026-11-28",
+    -         "ActressesJa": ["田中莉乃"],
+    -         "Poster": "https://www.caribbeancom.com/moviepages/112826-001/images/l_l.jpg",
+    -     }]
+175 +     assert rows == [
+176 +         {
+177 +             "MovieID": "112826-001",
+178 +             "Release": "2026-11-28",
+179 +             "ActressesJa": ["田中莉乃"],
+180 +             "Poster": "https://www.caribbeancom.com/moviepages/112826-001/images/l_l.jpg",
+181 +         }
+182 +     ]
+183 |     scenes = _normalize_caribbeancom_rows(rows)
+--------------------------------------------------------------------------------
+221 | def test_heyzo_movie_normalizer_strips_react_date_prefix_and_leading_zeroes():
+    -     scene = _normalize_heyzo_movie({
+    -         "movie_id": "000119",
+    -         "monthly_start_date": "$D2026-11-19T00:00:00.000Z",
+    -         "actors": [{"actor_name": "演员甲"}],
+    -     })
+222 +     scene = _normalize_heyzo_movie(
+223 +         {
+224 +             "movie_id": "000119",
+225 +             "monthly_start_date": "$D2026-11-19T00:00:00.000Z",
+226 +             "actors": [{"actor_name": "演员甲"}],
+227 +         }
+228 +     )
+229 |
+--------------------------------------------------------------------------------
+246 |             "perPage": 30,
+    -             "movies": [{
+    -                 "movie_id": str(movie_id),
+    -                 "monthly_start_date": "2026-12-01",
+    -                 "actors": [{"actor_name": "演员甲"}],
+    -             }],
+247 +             "movies": [
+248 +                 {
+249 +                     "movie_id": str(movie_id),
+250 +                     "monthly_start_date": "2026-12-01",
+251 +                     "actors": [{"actor_name": "演员甲"}],
+252 +                 }
+253 +             ],
+254 |         }
+    |
+
+48 files would be reformatted, 654 files already formatted
+error: recipe `lint` failed on line 54 with exit code 1
+PS E:\src\amane-remote-check>
